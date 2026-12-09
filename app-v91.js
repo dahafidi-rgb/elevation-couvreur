@@ -798,7 +798,7 @@
       when: ['Maison sans accès direct', 'Charpente ou fenêtres de grande taille', 'Matériaux lourds à lever'] },
   ];
   function buildTiles() {
-    $('tiles').innerHTML = SERVICES.map((s, i) => `<a class="tile" href="#prestation/${s.slug}" data-go="prestation" data-arg="${s.slug}"><figure class="tile-ph"><img src="assets/ph/presta-${s.slug}.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></figure><div><b>${s.name}</b><small>${s.short}</small></div></a>`).join('');
+    $('tiles').innerHTML = SERVICES.map((s, i) => `<a class="tile" href="#prestation/${s.slug}" data-go="prestation" data-arg="${s.slug}"><figure class="tile-ph"><img src="assets/ph/presta-${s.slug}.jpg" alt="" width="1920" height="1080" decoding="async" fetchpriority="low"></figure><div><b>${s.name}</b><small>${s.short}</small></div></a>`).join('');
   }
   function renderService(slug) {
     const i = SERVICES.findIndex(s => s.slug === slug), s = SERVICES[i], prev = SERVICES[(i + SERVICES.length - 1) % SERVICES.length], next = SERVICES[(i + 1) % SERVICES.length];

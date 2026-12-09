@@ -19,7 +19,7 @@ Puis ouvrir http://localhost:8000 dans le navigateur.
 ## Fichiers
 
 - `index.html` : toute la structure et tous les textes. Les « pages » (accueil, urgence, estimation, notre histoire…) sont des blocs `.page[data-page=…]` affichés par le script, avec des adresses en `#`.
-- `app-v90.js` : animation du toit, navigation entre les pages, formulaire de devis en 3 étapes.
+- `app-v91.js` : animation du toit, navigation entre les pages, formulaire de devis en 3 étapes.
 - `styles-v93.css` : tout le style.
 - `assets/` : photos et séquences d'images de l'animation.
 
