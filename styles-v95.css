@@ -799,3 +799,39 @@ html.scene-lock .cine{touch-action:none}
 .side:not(.wide) h2{font-size:clamp(26px,7.4vw,40px)}
 .side:not(.wide) li{font-size:clamp(16px,4.6vw,20px);padding:8px 0}
 .side:not(.wide) [data-v="c"] h2{font-size:clamp(22px,6.2vw,32px)}
+
+/* ===== 10 déc. : style C choisi par Dalil. Pages claires (gris zinc), en-tête, toit, urgence, bandeau et pied de page en anthracite ===== */
+:root{
+  --bg:#ECEDEF; --ink:#16191E; --mute:rgba(22,25,30,.72); --faint:rgba(22,25,30,.6);
+  --line:rgba(22,25,30,.14); --line2:rgba(22,25,30,.26); --anth:#23282E; --paper:#F8F8F9;
+}
+.top,.menu,.cine,.home-urg,.trust,.foot,.dock,.loader{
+  --bg:#23282E; --ink:#F4F1EC; --mute:rgba(244,241,236,.72); --faint:rgba(244,241,236,.6);
+  --line:rgba(244,241,236,.16); --line2:rgba(244,241,236,.28); color:var(--ink);
+}
+html{background:#ECEDEF}
+body::before{background:#ECEDEF;opacity:1}
+body::after{background:none}
+.top.solid{background:var(--anth)}
+.home-urg,.trust,.foot,.dock{background:var(--anth)}
+.cine{background:#0b0c0e}
+/* boutons : bordeaux avec texte ivoire partout */
+.top-cta,.btn:not(.ghost),.dock a.main,.btn.dark{color:#F4F1EC}
+.btn.dark{background:var(--anth)}
+.btn.ghost:hover,.pages a:hover,.c-big:hover,.tile:hover{background:rgba(22,25,30,.05)}
+.foot .btn.ghost:hover{background:rgba(244,241,236,.08)}
+/* textes qui étaient ivoire en dur */
+.hist-tx p,.pd-lead,.urg2-t{color:var(--mute)}
+.urg2-s{color:var(--faint)}
+/* photos : légendes et curseur restent clairs sur l'image */
+.g-it{color:#F4F1EC}
+.ba-tag{color:#F4F1EC}
+.ba-bar,.ba-bar i{background:#F4F1EC}
+.ba:focus-within .ba-bar i{outline-color:#F4F1EC}
+/* choix actifs : fond foncé, texte clair */
+.seg button.on,.ag-day button:hover,.ag-day button.on{color:#F4F1EC}
+/* blocs posés sur la page : blanc cassé, filet fin */
+.avis-home.light{background:var(--paper);color:var(--ink)}
+.urg2-safe{background:var(--paper)}
+.real-list button,.real-list li.on button{background:var(--paper)}
+.real-list img{opacity:.9}
