@@ -841,3 +841,15 @@ body::after{background:none}
 .real-list button,.real-list li.on button{background:transparent}
 .real-list img{opacity:.9}
 .rv{background:transparent;border-color:var(--line)}
+
+/* 10 déc. (2) : toit ouvert, accroche + points forts un par un, sans filets */
+.side [data-v="b"] h2{font-size:clamp(30px,min(3.3vw,6vh),54px);line-height:1.02;letter-spacing:-.03em;max-width:12em}
+.side [data-v="b"] ul{border-top:0;margin-top:clamp(20px,3.6vh,36px);display:grid;gap:clamp(12px,2.2vh,22px)}
+.side [data-v="b"] li{border:0;padding:0 0 0 18px;position:relative}
+.side [data-v="b"] li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;background:var(--cerise)}
+.side [data-v="b"] li b{display:block;font-weight:600;font-size:clamp(19px,min(1.6vw,3.2vh),26px);letter-spacing:-.015em;line-height:1.15}
+.side [data-v="b"] li span{display:block;margin-top:3px;font-family:var(--body);font-weight:400;font-size:clamp(14px,min(1.05vw,2.2vh),16.5px);letter-spacing:0;line-height:1.35;color:rgba(244,241,236,.84)}
+.side:not(.wide) [data-v="b"] h2{font-size:clamp(26px,7.2vw,38px)}
+.side:not(.wide) [data-v="b"] ul{gap:8px;margin-top:16px}
+.side:not(.wide) [data-v="b"] li b{font-size:clamp(16px,4.6vw,20px)}
+.side:not(.wide) [data-v="b"] li span{display:none}

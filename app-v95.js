@@ -389,11 +389,11 @@
       .to(ovHero, { autoAlpha: 0, duration: 0.3 }, 0)
       // le toit de la vidéo remplace celui de la photo en fondu, toit encore fermé et immobile : aucun double contour
       .to(S, { frame: LAST, duration: 2.25, ease: 'sine.inOut', snap: { frame: 1 } }, 0.2)
-      .to(S, { veil: 1, duration: 0.8, ease: 'power1.out' }, 1.2)
+      .to(S, { veil: 1, duration: 0.8, ease: 'power1.out' }, 0.5)
       // les étiquettes arrivent seulement quand la dernière image d'ouverture est affichée
       .to(S, { hi: 1, duration: 0.25 }, 2.45)
-      // 10 déc. : le texte fixe arrive pendant la fin de l'ouverture, plus d'attente sur des étiquettes
-      .to(sideEls, { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.05, ease: 'power2.out' }, 2.25)
+      // 10 déc. (Dalil) : la phrase d'accroche, puis chaque point fort arrive l'un après l'autre PENDANT que le toit s'ouvre
+      .to(sideEls, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.3, ease: 'power2.out' }, 0.55)
       // chaque cran de molette dure le même temps : on cale les étapes pour que les images du toit défilent au rythme de la vidéo dans les deux sens
       .addLabel('ouvert', 2.95)
       // fermeture : le texte et l'image nette partent, puis le toit se referme image par image
