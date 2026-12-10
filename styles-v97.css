@@ -799,3 +799,45 @@ html.scene-lock .cine{touch-action:none}
 .side:not(.wide) h2{font-size:clamp(26px,7.4vw,40px)}
 .side:not(.wide) li{font-size:clamp(16px,4.6vw,20px);padding:8px 0}
 .side:not(.wide) [data-v="c"] h2{font-size:clamp(22px,6.2vw,32px)}
+
+/* ===== 10 déc. : couleurs B choisies par Dalil. UN SEUL fond gris zinc clair pour tout le site ; seule la scène du toit (photo) reste sombre ===== */
+:root{
+  --bg:#ECEDEF; --ink:#16191E; --mute:rgba(22,25,30,.72); --faint:rgba(22,25,30,.6);
+  --line:rgba(22,25,30,.14); --line2:rgba(22,25,30,.26);
+}
+/* sur la photo : en-tête transparent et scène du toit gardent le texte ivoire */
+.top:not(.solid),.cine,.loader{
+  --ink:#F4F1EC; --mute:rgba(244,241,236,.72); --faint:rgba(244,241,236,.6);
+  --line:rgba(244,241,236,.16); --line2:rgba(244,241,236,.28); color:var(--ink);
+}
+html,body::before{background:#ECEDEF}
+body::before{opacity:1}
+body::after{background:none}
+.cine{background:#0b0c0e}
+/* en-tête plein, menu, barre du bas, pied de page : même gris que la page */
+.top.solid{background:#ECEDEF;color:var(--ink)}
+.top.solid .brand{text-shadow:none}
+.top.solid .tel,.top.solid .menu-btn{background:transparent;color:var(--ink)}
+.menu{background:#ECEDEF;color:var(--ink)}
+.dock{background:#ECEDEF;color:var(--ink)}
+.foot-mark{color:var(--ink)}
+/* boutons : bordeaux, texte ivoire */
+.top-cta,.btn:not(.ghost),.dock a.main,.btn.dark{color:#F4F1EC}
+.btn.dark{background:var(--ink)}
+.btn.ghost:hover,.pages a:hover,.c-big:hover,.tile:hover{background:rgba(22,25,30,.05)}
+/* textes qui étaient ivoire en dur */
+.hist-tx p,.pd-lead,.urg2-t{color:var(--mute)}
+.urg2-s{color:var(--faint)}
+/* photos : légendes et curseur restent clairs sur l'image */
+.g-it{color:#F4F1EC}
+.ba-tag{color:#F4F1EC}
+.ba-bar,.ba-bar i{background:#F4F1EC}
+.ba:focus-within .ba-bar i{outline-color:#F4F1EC}
+/* choix actifs : fond foncé, texte clair */
+.seg button.on,.ag-day button:hover,.ag-day button.on{color:#F4F1EC}
+/* blocs : même fond que la page, seulement un filet */
+.avis-home.light{background:transparent;color:var(--ink)}
+.urg2-safe{background:transparent}
+.real-list button,.real-list li.on button{background:transparent}
+.real-list img{opacity:.9}
+.rv{background:transparent;border-color:var(--line)}
