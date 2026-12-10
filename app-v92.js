@@ -55,6 +55,11 @@
     MARK_W.map((_, i) => `<g style="${dly(i)}"><path class="ln" pathLength="1"/><g class="pt"></g></g>`).join('') + `</svg>`;
   const svg = marksBox.querySelector('svg'), leads = [...svg.querySelectorAll('.ln')], heads = [...svg.querySelectorAll('.pt')], grads = [...svg.querySelectorAll('linearGradient')];
   const nextEls = [...ovNext.querySelectorAll('[data-in]')];
+  // 10 déc. : les noms des couches sont retirés ; un seul texte fixe à la place (version choisie par ?cote=a|b|c)
+  const sideBox = $('side'), SIDE = (location.search.match(/cote=([abc])/) || [, 'a'])[1];
+  sideBox.querySelectorAll('.side-v').forEach(v => { if (v.dataset.v !== SIDE) v.remove(); });
+  const sideEls = [...sideBox.querySelectorAll('h2, li, p')];
+  lay.hidden = true; marksBox.hidden = true;
   items.forEach((li, i) => li.style.setProperty('--d', (i * 0.3).toFixed(2) + 's'));   // un texte après l'autre, pendant que les couches sortent
 
   /* ---------- icônes (Lucide, licence ISC) ---------- */
@@ -178,6 +183,13 @@
     while (z > 0.62 && w.getBoundingClientRect().height > avail) { z -= 0.04; w.style.zoom = z.toFixed(2); }
   }
   function layout() {
+    layoutLayers();
+    const wide = !stage.classList.contains('tall');
+    sideBox.classList.toggle('wide', wide);
+    if (wide) { tallTop = 0; return; }
+    tallTop = sideBox.offsetTop;     // téléphone : le fond s'assombrit sous le toit, là où est le texte
+  }
+  function layoutLayers() {
     const cam = cameraAt(0, 1), sc = W / cam.w, sx = (LAYERS_RIGHT - cam.x) * sc;
     const padPx = Math.max(20, Math.min(64, W * 0.04));
     const left = Math.max(sx + (W < 1200 ? 70 : 90), W * 0.54), cw = Math.min(520, W - left - padPx);
@@ -263,7 +275,7 @@
   const wantGS = () => !!window.gsap;
   const LABS = ['accueil', 'ouvert', 'choix', 'texte'];   // 8 déc. : écran « Qu’avez-vous remarqué ? » une fois le toit refermé
   const LASTSTAGE = LABS.length - 1;
-  const SEG = [2.9, 2.8, 1.9];   // 8 déc. : un peu plus rapide, demandé par Dalil (avant 3,4 / 3,3 / 2,2 s)   // 20 % plus rapide qu'avant (4,2 s et 4,6 s), demandé le 5 déc.   // durées nominales : accueil ↔ toit ouvert 4,2 s ; toit ouvert ↔ textes 4,6 s
+  const SEG = [2.2, 2.5, 1.7];   // 10 déc. : plus rapide et sans temps mort (noms des couches retirés).   // 8 déc. : un peu plus rapide, demandé par Dalil (avant 3,4 / 3,3 / 2,2 s)   // 20 % plus rapide qu'avant (4,2 s et 4,6 s), demandé le 5 déc.   // durées nominales : accueil ↔ toit ouvert 4,2 s ; toit ouvert ↔ textes 4,6 s
   // images décodées gardées en même temps (pleine taille 1620×1005) : 12 sur écran tactile (mémoire de l'iPhone),
   // 36 sur ordinateur (mesuré dans Chrome : avec 12, la première ouverture attendait 1,1 s le décodage)
   const TOUCH = matchMedia('(hover: none) and (pointer: coarse)').matches;
@@ -335,9 +347,9 @@
       const dt = last ? Math.min(50, now - last) : 16; last = now;
       const t = GS.time(); let tn = t + rate * dt;
       if ((rate > 0 && tn >= t1) || (rate < 0 && tn <= t1)) tn = t1;
-      // jamais plus d'une image du toit par affichage : si l'écran est lent, on ralentit au lieu de sauter des images
+      // au plus deux images du toit par affichage (écran 60 Hz) : la durée reste la même partout ; si l'écran est plus lent, on ralentit au lieu de sauter davantage
       const kNow = frameAt(t);
-      if (Math.abs(frameAt(tn) - kNow) > 1) { let lo = t, hi = tn; for (let i = 0; i < 14; i++) { const mid = (lo + hi) / 2; if (Math.abs(frameAt(mid) - kNow) > 1) hi = mid; else lo = mid; } tn = lo; }
+      if (Math.abs(frameAt(tn) - kNow) > 2) { let lo = t, hi = tn; for (let i = 0; i < 14; i++) { const mid = (lo + hi) / 2; if (Math.abs(frameAt(mid) - kNow) > 2) hi = mid; else lo = mid; } tn = lo; }
       const k = frameAt(tn);
       prefetch(kNow, gsDir);
       if (k > 0 && !bm.has(k) && !gone(k)) { M.stalls++; M.stallMs += dt; st.raf = requestAnimationFrame(tick); return; }   // image pas prête : tout attend
@@ -363,7 +375,7 @@
     stage.classList.add('gs'); stage.classList.remove('open', 'intro'); locked = false;
     const closeWords = [...document.querySelectorAll('#ovClose span')]; gsap.set(closeWords, { autoAlpha: 0, y: 18 }); gsap.set('#ovClose', { autoAlpha: 1 });
     const lis = items.slice(0, 7), lns = [...svg.querySelectorAll('.ln')], pts = [...svg.querySelectorAll('.pt')];
-    gsap.set([...lis, layHead], { autoAlpha: 0, x: 10 }); gsap.set(lns, { strokeDashoffset: 1 }); gsap.set(pts, { autoAlpha: 0 });
+    gsap.set(sideEls, { autoAlpha: 0, y: 14 });
     gsap.set(nextEls, { autoAlpha: 0, y: 26 }); gsap.set(ovNext, { autoAlpha: 1 });
     if (ovPick) gsap.set(ovPick, { autoAlpha: 0, y: 0 });
     // le trait au-dessus des chiffres restait visible en travers de la maison : il apparaît maintenant avec les chiffres
@@ -380,15 +392,12 @@
       .to(S, { veil: 1, duration: 0.8, ease: 'power1.out' }, 1.2)
       // les étiquettes arrivent seulement quand la dernière image d'ouverture est affichée
       .to(S, { hi: 1, duration: 0.25 }, 2.45)
-      .to(layHead, { autoAlpha: 1, x: 0, duration: 0.3 }, 2.45)
-      .to(pts, { autoAlpha: 1, duration: 0.2, stagger: 0.06 }, 2.5)
-      .to(lns, { strokeDashoffset: 0, duration: 0.35, stagger: 0.06 }, 2.55)
-      .to(lis, { autoAlpha: 1, x: 0, duration: 0.3, stagger: 0.06 }, 2.6)
+      // 10 déc. : le texte fixe arrive pendant la fin de l'ouverture, plus d'attente sur des étiquettes
+      .to(sideEls, { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.05, ease: 'power2.out' }, 2.25)
       // chaque cran de molette dure le même temps : on cale les étapes pour que les images du toit défilent au rythme de la vidéo dans les deux sens
-      .addLabel('ouvert', 3.85)
-      // fermeture : étiquettes et image nette partent, puis le toit se referme image par image
-      .to([...lis, layHead, ...pts], { autoAlpha: 0, duration: 0.25, stagger: 0.01 }, 'ouvert+=0.15')
-      .to(lns, { strokeDashoffset: 1, duration: 0.25 }, '<')
+      .addLabel('ouvert', 2.95)
+      // fermeture : le texte et l'image nette partent, puis le toit se referme image par image
+      .to(sideEls, { autoAlpha: 0, duration: 0.2, stagger: 0.01 }, 'ouvert+=0.05')
       .to(S, { hi: 0, duration: 0.15 }, '<')
       .to(S, { frame: 0, duration: 2.4, ease: 'sine.inOut', snap: { frame: 1 } }, 'ouvert+=0.3')
       // la descente : une phrase s'écrit pendant que le toit se referme, puis s'efface avant la plongée
@@ -667,7 +676,21 @@
     if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
     else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
   });
+  // 10 déc. (retour de Lyes) : en quittant l'accueil on note où l'on était ; le bouton « retour » y ramène au lieu de rejouer le toit depuis le début
+  let homeMem = null;
+  function restoreHome() {
+    const m = homeMem; homeMem = null;
+    if (!m || !GS || m.stage !== LASTSTAGE || m.locked) return false;
+    gen++; cancelAnimationFrame(st.raf); roofBar(-1);
+    st.anim = false; st.stage = LASTSTAGE; gsDir = -1; wArmed = true; wAcc = 0;
+    GS.time(GS.labels.texte); setLock(false); drawGS();
+    const y = m.y; window.scrollTo({ top: y, behavior: 'instant' });
+    requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'instant' }));
+    return true;
+  }
   function go(p, push, arg) {
+    if (page === 'accueil' && p !== 'accueil' && GS) homeMem = { y: window.scrollY, stage: st.stage, locked: st.locked };
+    else if (p === 'accueil' && push) homeMem = null;
     const asked = p + (arg ? '/' + arg : '');
     if (!pages.some(el => el.dataset.page === p)) p = 'accueil';
     if (p === 'prestation' && !SERVICES.some(s => s.slug === arg)) p = 'prestations';
@@ -676,13 +699,14 @@
     pages.forEach(el => { el.hidden = el.dataset.page !== p; });
     if (p === 'prestation') renderService(arg);
     openMenu(false);
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    const back = p === 'accueil' && !push && homeMem;
+    if (!back) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     topBar.classList.toggle('solid', p !== 'accueil'); dock.classList.toggle('on', p !== 'accueil');
     const sv = p === 'prestation' && SERVICES.find(s => s.slug === arg);
     document.title = sv ? sv.name + ', ÉLÉVATION' : TITLES[p] ? TITLES[p] + ', ÉLÉVATION' : 'ÉLÉVATION, couvreur en Île-de-France';
     if (push) { try { history.pushState({ p, arg }, '', '#' + p + (arg ? '/' + arg : '')); } catch (e) { /* cadre sans historique : la navigation reste interne */ } }
     else if (asked !== p + (arg ? '/' + arg : '') && location.hash) { try { history.replaceState({ p, arg }, '', '#' + p + (arg ? '/' + arg : '')); } catch (e) { /* idem */ } }
-    if (p === 'accueil') { camU = 0; txtU = 0; prevU = 0; locked = false; lockDone = false; resize(); startGS(); request(); } else stopGS();
+    if (p === 'accueil') { camU = 0; txtU = 0; prevU = 0; locked = false; lockDone = false; resize(); if (!(back && restoreHome())) { homeMem = null; window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); startGS(); } request(); } else stopGS();
   }
   const TITLES = { histoire: 'Notre histoire', prestations: 'Prestations', prestation: 'Prestations', realisations: 'Nos réalisations', urgence: 'Urgence fuite', estimation: 'Estimation et rendez-vous', avis: 'Avis', contact: 'Contact' };
   const fromHash = () => { const h = (location.hash || '').replace(/^#/, '').split('/'); return { p: h[0] || 'accueil', arg: h[1] }; };
@@ -740,6 +764,18 @@
     e.preventDefault(); go(a.dataset.go, true, a.dataset.arg);
   });
   window.addEventListener('popstate', e => { const s = e.state || fromHash(); go(s.p, false, s.arg); });
+  try { history.scrollRestoration = 'manual'; } catch (e) { /* ancien navigateur */ }
+  let navDepth = 0;
+  window.addEventListener('popstate', () => { navDepth = Math.max(0, navDepth - 1); });
+  document.addEventListener('click', e => { if (e.target.closest('[data-go]')) navDepth++; }, true);
+  document.querySelectorAll('.page.solo').forEach(pg => {
+    if (pg.dataset.page === 'prestation') return;   // a déjà « Toutes les prestations »
+    const b = document.createElement('a'); b.className = 'back pg-back'; b.href = '#accueil';
+    b.innerHTML = '<i data-icon="arrow-left"></i>Retour';
+    b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if (navDepth > 0) history.back(); else go('accueil', true); });
+    const top = pg.querySelector('.sec-top');
+    if (top) top.prepend(b); else { const sec = pg.querySelector('section'), w = document.createElement('div'), d = document.createElement('div'); w.className = 'wrap'; d.className = 'sec-top'; d.appendChild(b); w.appendChild(d); sec.prepend(w); }
+  });
   menuBtn.addEventListener('click', () => openMenu(menu.hidden));
   $('menuClose').addEventListener('click', () => openMenu(false));
   window.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) openMenu(false); });
@@ -830,9 +866,9 @@
     const ba = $('ba'), range = $('baRange'), before = $('baBefore'), after = $('baAfter'), list = $('realList');
     const set = v => ba.style.setProperty('--x', v + '%');
     range.addEventListener('input', () => set(range.value));
-    list.innerHTML = WORKS.map((w, i) => `<li${i ? '' : ' class="on"'}><button type="button" data-k="${i}"><b>${w.t}</b><small>${w.m}</small></button></li>`).join('');
+    list.innerHTML = WORKS.map((w, i) => `<li${i ? '' : ' class="on"'}><button type="button" data-k="${i}" aria-pressed="${i ? 'false' : 'true'}"><img src="assets/ph/real-${i + 1}-apres.jpg" alt="" width="1600" height="1000" decoding="async"><span><b>${w.t}</b><small>${w.m}</small></span></button></li>`).join('');
     const show = i => {
-      list.querySelectorAll('li').forEach((li, j) => li.classList.toggle('on', i === j));
+      list.querySelectorAll('li').forEach((li, j) => { li.classList.toggle('on', i === j); li.firstElementChild.setAttribute('aria-pressed', i === j); });
       before.src = `assets/ph/real-${i + 1}-avant.jpg`; after.src = `assets/ph/real-${i + 1}-apres.jpg`;
       $('baTxtA').textContent = WORKS[i].a; $('baTxtB').textContent = WORKS[i].b;
       range.value = 50; set(50);
