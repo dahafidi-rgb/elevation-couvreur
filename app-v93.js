@@ -431,6 +431,8 @@
   }
 
   /* ---------- gestes : une seule entrée par type, aucune autre logique de défilement ---------- */
+  let topSince = 0;
+  window.addEventListener('scroll', () => { if (window.scrollY <= 0) { if (!topSince) topSince = performance.now(); } else topSince = 0; }, { passive: true });
   let wAcc = 0, wArmed = true, wPass = false, wFree = 0, wTimer = 0, tY = null, tX = 0, tTop = false;
   function initGestures() {
     // molette et pavé tactile : 90 px cumulés pour un geste.
@@ -450,8 +452,10 @@
         // le geste qui a fait sortir du toit continue de faire défiler la page (inertie comprise), sans geste perdu
         if (wPass) { e.preventDefault(); window.scrollBy({ top: dy, behavior: 'instant' }); clearTimeout(wTimer); wTimer = setTimeout(() => { wPass = false; wArmed = true; wAcc = 0; wHist.length = 0; }, 400); return; }
         const now = performance.now(), quiet = now - wFree > 300; wFree = now;
+        // 10 déc. (Dalil) : arrivé en haut en remontant, on ne demande plus de lâcher la molette ; si l'on continue de remonter 0,2 s après être arrivé en haut, on rentre dans le toit
+        const atTopLong = window.scrollY <= 0 && topSince && now - topSince > 200;
         // tout en haut, avec un NOUVEAU geste vers le haut (pas l'élan de celui qui a remonté la page) : on rentre dans le toit, comme au clavier et au doigt
-        if (st.stage === LASTSTAGE && window.scrollY <= 0 && e.deltaY < 0 && quiet) { setLock(true); wArmed = true; wAcc = 0; wHist.length = 0; }
+        if (st.stage === LASTSTAGE && window.scrollY <= 0 && e.deltaY < 0 && (quiet || atTopLong || newGesture(ad))) { setLock(true); wArmed = true; wAcc = 0; wHist.length = 0; }
         else return;
       }
       e.preventDefault();
