@@ -322,7 +322,7 @@
     if (st.anim && d > 0 && M.lastDrawn > 0 && d !== M.lastDrawn) { const j = Math.abs(d - M.lastDrawn); M.changes++; if (j > M.maxJump) M.maxJump = j; if (j > 2) M.jumps2++; }
     if (d > 0) M.lastDrawn = d;
     const past = !st.locked || (st.stage === LASTSTAGE && !st.anim);
-    topBar.classList.toggle('solid', past); dock.classList.toggle('on', past);
+    topBar.classList.toggle('solid', past); dock.classList.toggle('on', past); topTone();
   }
   const rb = document.getElementById('roofBar');
   function roofBar(p) { if (!rb) return; rb.classList.toggle('on', p >= 0); if (p >= 0) rb.firstElementChild.style.width = Math.round(p * 100) + '%'; }
@@ -431,6 +431,11 @@
   }
 
   /* ---------- gestes : une seule entrée par type, aucune autre logique de défilement ---------- */
+  // 10 déc. (Dalil) : tant que la barre du haut est sur la scène sombre du toit, elle reste sombre ; le gris clair n'arrive qu'avec la suite de la page
+  const cineEl = $('cine');
+  function topTone() { const onCine = page === 'accueil' && cineEl.getBoundingClientRect().bottom > topBar.offsetHeight; topBar.classList.toggle('on-cine', onCine); }
+  window.addEventListener('scroll', topTone, { passive: true });
+  window.addEventListener('resize', topTone);
   let topSince = 0;
   window.addEventListener('scroll', () => { if (window.scrollY <= 0) { if (!topSince) topSince = performance.now(); } else topSince = 0; }, { passive: true });
   let wAcc = 0, wArmed = true, wPass = false, wFree = 0, wTimer = 0, tY = null, tX = 0, tTop = false;
@@ -705,7 +710,7 @@
     openMenu(false);
     const back = p === 'accueil' && !push && homeMem;
     if (!back) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    topBar.classList.toggle('solid', p !== 'accueil'); dock.classList.toggle('on', p !== 'accueil');
+    topBar.classList.toggle('solid', p !== 'accueil'); dock.classList.toggle('on', p !== 'accueil'); topTone();
     const sv = p === 'prestation' && SERVICES.find(s => s.slug === arg);
     document.title = sv ? sv.name + ', ÉLÉVATION' : TITLES[p] ? TITLES[p] + ', ÉLÉVATION' : 'ÉLÉVATION, couvreur en Île-de-France';
     if (push) { try { history.pushState({ p, arg }, '', '#' + p + (arg ? '/' + arg : '')); } catch (e) { /* cadre sans historique : la navigation reste interne */ } }

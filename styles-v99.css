@@ -853,3 +853,9 @@ body::after{background:none}
 .side:not(.wide) [data-v="b"] ul{gap:8px;margin-top:16px}
 .side:not(.wide) [data-v="b"] li b{font-size:clamp(16px,4.6vw,20px)}
 .side:not(.wide) [data-v="b"] li span{display:none}
+
+/* 10 déc. (3) : barre du haut sur la scène du toit : reste sombre, même pleine */
+.top.on-cine{--ink:#F4F1EC; --mute:rgba(244,241,236,.72); --faint:rgba(244,241,236,.6); --line:rgba(244,241,236,.16); --line2:rgba(244,241,236,.28); color:var(--ink)}
+.top.solid.on-cine{background:#0b0c0e}
+.top.solid.on-cine .brand{text-shadow:none}
+.top.solid.on-cine .tel,.top.solid.on-cine .menu-btn{background:rgba(11,12,14,.78);color:var(--ink)}
