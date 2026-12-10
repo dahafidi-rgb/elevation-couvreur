@@ -56,7 +56,7 @@
   const svg = marksBox.querySelector('svg'), leads = [...svg.querySelectorAll('.ln')], heads = [...svg.querySelectorAll('.pt')], grads = [...svg.querySelectorAll('linearGradient')];
   const nextEls = [...ovNext.querySelectorAll('[data-in]')];
   // 10 déc. : les noms des couches sont retirés ; un seul texte fixe à la place (version choisie par ?cote=a|b|c)
-  const sideBox = $('side'), SIDE = (location.search.match(/cote=([abc])/) || [, 'a'])[1];
+  const sideBox = $('side'), SIDE = (location.search.match(/cote=([abc])/) || [, 'b'])[1];
   sideBox.querySelectorAll('.side-v').forEach(v => { if (v.dataset.v !== SIDE) v.remove(); });
   const sideEls = [...sideBox.querySelectorAll('h2, li, p')];
   lay.hidden = true; marksBox.hidden = true;
