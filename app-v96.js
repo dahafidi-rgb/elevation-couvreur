@@ -27,7 +27,7 @@
     dark: [2.0, 3.0],             // l'image s'assombrit pendant le zoom
     textIn: [2.15, 3.25],         // la suite s'écrit pendant le zoom, ligne après ligne
     holdU: 0.9,                   // pendant l'ouverture, la page ne descend pas plus bas que ça
-    // >>> emplacement prévu pour la cinématique 3D de Dalil : après le zoom <<<
+    // >>> emplacement prévu pour une cinématique 3D : après le zoom <<<
     total: 3.7
   };
   const Z_ORDI = { ...Z };
@@ -275,7 +275,7 @@
   const wantGS = () => !!window.gsap;
   const LABS = ['accueil', 'ouvert', 'choix', 'texte'];   // 8 déc. : écran « Qu’avez-vous remarqué ? » une fois le toit refermé
   const LASTSTAGE = LABS.length - 1;
-  const SEG = [2.2, 2.5, 1.7];   // 10 déc. : plus rapide et sans temps mort (noms des couches retirés).   // 8 déc. : un peu plus rapide, demandé par Dalil (avant 3,4 / 3,3 / 2,2 s)   // 20 % plus rapide qu'avant (4,2 s et 4,6 s), demandé le 5 déc.   // durées nominales : accueil ↔ toit ouvert 4,2 s ; toit ouvert ↔ textes 4,6 s
+  const SEG = [2.2, 2.5, 1.7];   // 10 déc. : plus rapide et sans temps mort (noms des couches retirés).   // 8 déc. : un peu plus rapide (avant 3,4 / 3,3 / 2,2 s)   // 20 % plus rapide qu'avant (4,2 s et 4,6 s), demandé le 5 déc.   // durées nominales : accueil ↔ toit ouvert 4,2 s ; toit ouvert ↔ textes 4,6 s
   // images décodées gardées en même temps (pleine taille 1620×1005) : 12 sur écran tactile (mémoire de l'iPhone),
   // 36 sur ordinateur (mesuré dans Chrome : avec 12, la première ouverture attendait 1,1 s le décodage)
   const TOUCH = matchMedia('(hover: none) and (pointer: coarse)').matches;
@@ -392,7 +392,7 @@
       .to(S, { veil: 1, duration: 0.8, ease: 'power1.out' }, 0.5)
       // les étiquettes arrivent seulement quand la dernière image d'ouverture est affichée
       .to(S, { hi: 1, duration: 0.25 }, 2.45)
-      // 10 déc. (Dalil) : la phrase d'accroche, puis chaque point fort arrive l'un après l'autre PENDANT que le toit s'ouvre
+      // 10 déc. : la phrase d'accroche, puis chaque point fort arrive l'un après l'autre PENDANT que le toit s'ouvre
       .to(sideEls, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.3, ease: 'power2.out' }, 0.55)
       // chaque cran de molette dure le même temps : on cale les étapes pour que les images du toit défilent au rythme de la vidéo dans les deux sens
       .addLabel('ouvert', 2.95)
@@ -431,7 +431,7 @@
   }
 
   /* ---------- gestes : une seule entrée par type, aucune autre logique de défilement ---------- */
-  // 10 déc. (Dalil) : tant que la barre du haut est sur la scène sombre du toit, elle reste sombre ; le gris clair n'arrive qu'avec la suite de la page
+  // 10 déc. : tant que la barre du haut est sur la scène sombre du toit, elle reste sombre ; le gris clair n'arrive qu'avec la suite de la page
   const cineEl = $('cine');
   function topTone() { const onCine = page === 'accueil' && cineEl.getBoundingClientRect().bottom > topBar.offsetHeight; topBar.classList.toggle('on-cine', onCine); }
   window.addEventListener('scroll', topTone, { passive: true });
@@ -457,7 +457,7 @@
         // le geste qui a fait sortir du toit continue de faire défiler la page (inertie comprise), sans geste perdu
         if (wPass) { e.preventDefault(); window.scrollBy({ top: dy, behavior: 'instant' }); clearTimeout(wTimer); wTimer = setTimeout(() => { wPass = false; wArmed = true; wAcc = 0; wHist.length = 0; }, 400); return; }
         const now = performance.now(), quiet = now - wFree > 300; wFree = now;
-        // 10 déc. (Dalil) : arrivé en haut en remontant, on ne demande plus de lâcher la molette ; si l'on continue de remonter 0,2 s après être arrivé en haut, on rentre dans le toit
+        // 10 déc. : arrivé en haut en remontant, on ne demande plus de lâcher la molette ; si l'on continue de remonter 0,2 s après être arrivé en haut, on rentre dans le toit
         const atTopLong = window.scrollY <= 0 && topSince && now - topSince > 200;
         // tout en haut, avec un NOUVEAU geste vers le haut (pas l'élan de celui qui a remonté la page) : on rentre dans le toit, comme au clavier et au doigt
         if (st.stage === LASTSTAGE && window.scrollY <= 0 && e.deltaY < 0 && (quiet || atTopLong || newGesture(ad))) { setLock(true); wArmed = true; wAcc = 0; wHist.length = 0; }
@@ -685,7 +685,7 @@
     if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
     else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
   });
-  // 10 déc. (retour de Lyes) : en quittant l'accueil on note où l'on était ; le bouton « retour » y ramène au lieu de rejouer le toit depuis le début
+  // 10 déc. : en quittant l'accueil on note où l'on était ; le bouton « retour » y ramène au lieu de rejouer le toit depuis le début
   let homeMem = null;
   function restoreHome() {
     const m = homeMem; homeMem = null;

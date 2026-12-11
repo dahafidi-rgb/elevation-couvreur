@@ -568,7 +568,7 @@ html.scene-lock .cine{touch-action:none}
 /* v83 : pied de page, de l'air entre le texte et la ligne du bas */
 .foot-in div{padding-bottom:28px}
 .nw{white-space:nowrap}
-/* v84 : note de l'accueil en badge translucide arrondi, sur le modèle envoyé par Dalil */
+/* v84 : note de l'accueil en badge translucide arrondi */
 .hero-rate{display:inline-flex;align-items:center;gap:14px;padding:12px 24px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);text-shadow:none}
 .hero-rate .stars{color:#FBBC04;font-size:22px;letter-spacing:.04em}
 .hero-rate b{background:none;padding:0;margin:0;color:var(--ink);font-family:var(--body);font-weight:700;font-size:20px;line-height:1}
@@ -759,7 +759,7 @@ html.scene-lock .cine{touch-action:none}
 .tile>div{padding:0 18px}
 @media (max-width:700px){.tile{min-height:0;padding:0 0 20px;gap:16px}.tile>div{padding:0 12px}}
 
-/* 10 déc. (retours de Lyes) : bouton Retour sur chaque page */
+/* 10 déc. : bouton Retour sur chaque page */
 .sec-top .pg-back{color:var(--ink);min-height:44px;margin:-12px 0}
 .sec-top .pg-back+span{padding-left:18px;border-left:1px solid var(--line2)}
 .urg2>.wrap:first-child .sec-top{margin-bottom:clamp(24px,3vw,40px)}
@@ -800,7 +800,7 @@ html.scene-lock .cine{touch-action:none}
 .side:not(.wide) li{font-size:clamp(16px,4.6vw,20px);padding:8px 0}
 .side:not(.wide) [data-v="c"] h2{font-size:clamp(22px,6.2vw,32px)}
 
-/* ===== 10 déc. : couleurs B choisies par Dalil. UN SEUL fond gris zinc clair pour tout le site ; seule la scène du toit (photo) reste sombre ===== */
+/* ===== 10 déc. : couleurs B. UN SEUL fond gris zinc clair pour tout le site ; seule la scène du toit (photo) reste sombre ===== */
 :root{
   --bg:#ECEDEF; --ink:#16191E; --mute:rgba(22,25,30,.72); --faint:rgba(22,25,30,.6);
   --line:rgba(22,25,30,.14); --line2:rgba(22,25,30,.26);

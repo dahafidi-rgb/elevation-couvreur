@@ -26,12 +26,3 @@ Puis ouvrir http://localhost:8000 dans le navigateur.
 ## Direction artistique
 
 Noir `#0B0C0E`, ivoire `#F4F1EC`, bordeaux `#812C3D` (survol `#6C2433`), angles presque droits.
-
-## Pour critiquer le site
-
-Ce qu'on cherche à savoir :
-1. Est-ce qu'un couvreur aurait envie d'acheter ce site ? Qu'est-ce qui manque pour qu'il signe ?
-2. Est-ce qu'un client du couvreur demande facilement un devis ou appelle en urgence ?
-3. Ce qui fait « site fait par une IA » ou « template ».
-4. Problèmes sur téléphone (320 à 430 px) et sur ordinateur.
-5. Référencement Google (SEO) : ce qu'il faudra ajouter pour une version réelle.
