@@ -800,9 +800,9 @@ html.scene-lock .cine{touch-action:none}
 .side:not(.wide) li{font-size:clamp(16px,4.6vw,20px);padding:8px 0}
 .side:not(.wide) [data-v="c"] h2{font-size:clamp(22px,6.2vw,32px)}
 
-/* ===== 10 déc. : couleurs B. UN SEUL fond gris zinc clair pour tout le site ; seule la scène du toit (photo) reste sombre ===== */
+/* ===== 10 déc. : couleurs B. UN SEUL fond blanc cassé #F5F3EE pour tout le site (12 déc.) ; seule la scène du toit (photo) reste sombre ===== */
 :root{
-  --bg:#ECEDEF; --ink:#16191E; --mute:rgba(22,25,30,.72); --faint:rgba(22,25,30,.6);
+  --bg:#F5F3EE; --ink:#16191E; --mute:rgba(22,25,30,.72); --faint:rgba(22,25,30,.6);
   --line:rgba(22,25,30,.14); --line2:rgba(22,25,30,.26);
 }
 /* sur la photo : en-tête transparent et scène du toit gardent le texte ivoire */
@@ -810,16 +810,16 @@ html.scene-lock .cine{touch-action:none}
   --ink:#F4F1EC; --mute:rgba(244,241,236,.72); --faint:rgba(244,241,236,.6);
   --line:rgba(244,241,236,.16); --line2:rgba(244,241,236,.28); color:var(--ink);
 }
-html,body::before{background:#ECEDEF}
+html,body::before{background:#F5F3EE}
 body::before{opacity:1}
 body::after{background:none}
 .cine{background:#0b0c0e}
 /* en-tête plein, menu, barre du bas, pied de page : même gris que la page */
-.top.solid{background:#ECEDEF;color:var(--ink)}
+.top.solid{background:#F5F3EE;color:var(--ink)}
 .top.solid .brand{text-shadow:none}
 .top.solid .tel,.top.solid .menu-btn{background:transparent;color:var(--ink)}
-.menu{background:#ECEDEF;color:var(--ink)}
-.dock{background:#ECEDEF;color:var(--ink)}
+.menu{background:#F5F3EE;color:var(--ink)}
+.dock{background:#F5F3EE;color:var(--ink)}
 .foot-mark{color:var(--ink)}
 /* boutons : bordeaux, texte ivoire */
 .top-cta,.btn:not(.ghost),.dock a.main,.btn.dark{color:#F4F1EC}
