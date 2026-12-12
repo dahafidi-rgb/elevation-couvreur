@@ -79,26 +79,25 @@
   function pfStart() { if (pfAuto || !pf) return; pfAuto = true; pfT0 = performance.now(); pfShow(0, 0); if (!REDUCED) pfRaf = requestAnimationFrame(pfLoop); else pfShow(pfI, 1); }
   function pfStop() { pfAuto = false; cancelAnimationFrame(pfRaf); pfRaf = 0; }
   function pfGo(k) { pfT0 = performance.now(); pfShow(k, 0); if (!pfRaf && !REDUCED) pfRaf = requestAnimationFrame(pfLoop); }
-  // 12 déc. : « premiers signes » : un chiffre à la fois, la barre se remplit, 3 s par chiffre, en boucle tant que le bloc est visible ; on touche un segment pour changer
-  { const ka = $('ka');
-    if (ka) {
-      const its = [...ka.querySelectorAll('.ka-it')], segs = [...ka.querySelectorAll('.ka-s')], MS = 3000;
-      let i = 0, t0 = 0;
-      const show = (k, f) => {
-        if (k !== i) { its.forEach((e, n) => e.classList.toggle('on', n === k)); i = k; }
-        segs.forEach((s, n) => { s.classList.toggle('cur', n === k); s.classList.toggle('done', n < k); s.style.setProperty('--f', n < k ? 1 : n === k ? f.toFixed(3) : 0); });
-      };
-      const vis = () => { const a = getComputedStyle(ovNext), b = getComputedStyle(ka); return a.visibility === 'visible' && +a.opacity > 0.5 && b.visibility === 'visible' && +b.opacity > 0.6; };
-      const tick = now => {
-        if (!vis()) { t0 = 0; if (i !== 0 || segs[0].style.getPropertyValue('--f') !== '0.000') show(0, 0); }
-        else { if (!t0) t0 = now; const f = (now - t0) / MS; if (f >= 1) { t0 = now; show((i + 1) % its.length, 0); } else show(i, REDUCED ? 1 : f); }
-        requestAnimationFrame(tick);
-      };
-      segs.forEach((s, k) => s.addEventListener('click', e => { e.stopPropagation(); t0 = performance.now(); show(k, 0); }));
-      ['touchstart', 'touchend', 'pointerdown', 'wheel'].forEach(ev => ka.querySelector('.ka-seg').addEventListener(ev, e => e.stopPropagation(), { passive: true }));
-      requestAnimationFrame(tick);
-    }
+  // 12 déc. soir : « premiers signes » : un chiffre à la fois ; chaque geste de défilement (molette, doigt, clavier) passe au suivant,
+  // après le 4e le geste suivant continue la page ; en remontant on revient au précédent. On peut aussi toucher un segment.
+  const ka = $('ka'), kaIts = ka ? [...ka.querySelectorAll('.ka-it')] : [], kaSegs = ka ? [...ka.querySelectorAll('.ka-s')] : [];
+  let kaI = 0;
+  function kaShow(k) {
+    if (!ka) return;
+    kaI = Math.max(0, Math.min(kaIts.length - 1, k));
+    kaIts.forEach((e, n) => e.classList.toggle('on', n === kaI));
+    kaSegs.forEach((s, n) => { s.classList.toggle('cur', n === kaI); s.classList.toggle('done', n < kaI); s.style.setProperty('--f', n <= kaI ? 1 : 0); });
   }
+  // rend true si le geste a servi à changer de chiffre (donc la scène ne bouge pas)
+  function kaStep(d) {
+    if (!ka || LABS[st.stage] !== 'texte') return false;
+    if (d > 0 && kaI < kaIts.length - 1) { kaShow(kaI + 1); return true; }
+    if (d < 0 && kaI > 0) { kaShow(kaI - 1); return true; }
+    return false;
+  }
+  kaSegs.forEach((s, k) => s.addEventListener('click', e => { e.stopPropagation(); kaShow(k); }));
+  if (ka) ['touchstart', 'touchend', 'pointerdown'].forEach(ev => ka.querySelector('.ka-seg').addEventListener(ev, e => e.stopPropagation(), { passive: true }));
   pfSegs.forEach((sg, k) => sg.addEventListener('click', e => { e.stopPropagation(); if (pfAuto) pfGo(k); }));
 
   lay.hidden = true; marksBox.hidden = true;
@@ -397,7 +396,9 @@
     if (st.anim || page !== 'accueil' || !GS || !st.locked) return;
     // 12 déc. : toit ouvert, un geste vers le bas = point fort suivant ; après le 5e, le geste referme le toit
     if (dir > 0 && LABS[st.stage] === 'ouvert' && pfAuto && pfI < pfIts.length - 1) { pfGo(pfI + 1); return; }
+    if (kaStep(dir)) return;
     const n = st.stage + dir;
+    if (n === LASTSTAGE && dir > 0) kaShow(0);   // on arrive sur les chiffres : toujours le 1er
     if (n > LASTSTAGE) { setLock(false); window.scrollBy({ top: window.innerHeight * 0.8, behavior: 'smooth' }); return; }   // après les textes : le défilement normal revient, et la page descend tout de suite
     if (n < 0) return;
     const t0 = GS.time(), t1 = GS.labels[LABS[n]], dur = SEG[Math.min(st.stage, n)];
@@ -533,6 +534,7 @@
       if (wHist.length === 1 && ad >= 40) wAcc = Math.sign(dy) * 90;   // un cran de molette isolé (même réduit par le zoom du navigateur) = un geste
       if (Math.abs(wAcc) >= 90) {
         wArmed = false; const d = Math.sign(wAcc), acc = wAcc; wAcc = 0;
+        if (kaStep(d)) return;
         if (d > 0 && st.stage === LASTSTAGE) { setLock(false); wPass = true; window.scrollBy({ top: acc, behavior: 'instant' }); clearTimeout(wTimer); wTimer = setTimeout(() => { wPass = false; wArmed = true; wAcc = 0; wHist.length = 0; }, 400); return; }   // sortie : le même geste fait déjà descendre la page
         stepTo(d);
       }
@@ -551,6 +553,7 @@
       if (Math.abs(dy) < 55 || Math.abs(dx) > Math.abs(dy)) return;
       if (!st.locked) { if (st.stage === LASTSTAGE && tTop && dy < 0) { setLock(true); stepTo(-1); } return; }
       if (st.anim) return;
+      if (kaStep(Math.sign(dy))) return;
       if (dy > 0 && st.stage === LASTSTAGE) { setLock(false); window.scrollBy({ top: dy * 1.5, behavior: 'smooth' }); return; }   // sortie : le même swipe fait descendre la page
       stepTo(Math.sign(dy));
     }, { passive: true });

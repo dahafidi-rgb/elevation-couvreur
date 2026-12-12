@@ -959,3 +959,4 @@ body::after{background:none}
   .ka-s i{height:5px}
   .ka-s span{font-size:12px;margin-top:6px}
 }
+.ka-s i::after{transition:transform .45s cubic-bezier(.2,.7,.2,1),background-color .3s ease}
