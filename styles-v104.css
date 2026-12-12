@@ -926,3 +926,36 @@ body::after{background:none}
 .side.wide [data-v="b"] .pf2 .w{font-size:clamp(28px,3.4vw,38px)}
 .side.wide [data-v="b"] .pf2 span{display:none}
 }
+
+/* 12 déc. soir : toit ouvert, les 5 points SANS trait ni point au milieu */
+.side [data-v="b"] .pf2 li::before,.side [data-v="b"] .pf2 li::after{display:none!important}
+.side [data-v="b"] .pf2 li{grid-template-columns:minmax(0,13.5rem) minmax(0,1fr)}
+.side [data-v="b"] .pf2 .t{grid-column:2}
+.side:not(.wide) [data-v="b"] .pf2 li{grid-template-columns:7.2rem minmax(0,1fr)}
+@media (max-width:1180px){.side.wide [data-v="b"] .pf2 li{grid-template-columns:8.4rem minmax(0,1fr)}}
+
+/* 12 déc. soir : « premiers signes » : un grand chiffre à la fois + barre en 4 segments (même principe que la version A) */
+.ov.next .ka{margin-top:clamp(22px,4.5vh,56px);max-width:620px}
+.ka-stack{display:grid}
+.ka-it{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s ease,transform .2s ease,visibility 0s .2s}
+.ka-it.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s ease .12s,transform .4s ease .12s,visibility 0s}
+.ka-big{font-family:var(--disp);font-weight:600;font-size:clamp(72px,min(10vw,17vh),150px);letter-spacing:-.05em;line-height:.9;margin-left:-.04em;white-space:nowrap;color:#F4F1EC;text-shadow:0 6px 40px rgba(0,0,0,.45)}
+.ka-big small{font-size:.32em;letter-spacing:-.01em;margin-left:.12em}
+.ov.next .ka-it p{margin-top:clamp(8px,1.6vh,16px);font-size:clamp(17px,min(1.45vw,2.8vh),22px);line-height:1.35;color:rgba(244,241,236,.9);max-width:26em}
+.ka-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:clamp(18px,3.4vh,32px);pointer-events:auto}
+.ka-s{all:unset;cursor:pointer;display:block;padding:10px 0 4px;-webkit-tap-highlight-color:transparent}
+.ka-s i{display:block;height:6px;background:rgba(244,241,236,.22);position:relative;overflow:hidden}
+.ka-s i::after{content:"";position:absolute;inset:0;background:#F4F1EC;transform-origin:left;transform:scaleX(var(--f,0))}
+.ka-s.cur i::after{background:var(--cerise)}
+.ka-s span{display:block;font-family:var(--disp);font-size:15px;margin-top:10px;color:rgba(244,241,236,.5);text-shadow:0 1px 8px rgba(0,0,0,.6);white-space:nowrap}
+.ka-s.done span{color:rgba(244,241,236,.8)}
+.ka-s.cur span{color:#F4F1EC}
+.ka-s:focus-visible{outline:2px solid #F4F1EC;outline-offset:4px}
+@media (max-width:600px){
+  .ka-big{font-size:clamp(60px,20vw,84px)}
+  .ov.next .ka-it p{font-size:16px}
+  .ka-seg{gap:6px;margin-top:14px}
+  .ka-s{padding:12px 0 2px}
+  .ka-s i{height:5px}
+  .ka-s span{font-size:12px;margin-top:6px}
+}

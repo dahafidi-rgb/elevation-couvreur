@@ -66,7 +66,7 @@
   function pfShow(i, f) {
     if (!pf) return;
     if (i !== pfI) { pfIts.forEach((e, k) => e.classList.toggle('on', k === i)); pfI = i; pfN.textContent = '0' + (i + 1); }
-    pfSegs.forEach((sg, k) => { sg.classList.toggle('done', k < i); sg.classList.toggle('cur', k === i); sg.style.setProperty('--f', k < i ? 1 : k === i ? f.toFixed(3) : 0); });
+  pfSegs.forEach((sg, k) => { sg.classList.toggle('done', k < i); sg.classList.toggle('cur', k === i); sg.style.setProperty('--f', k < i ? 1 : k === i ? f.toFixed(3) : 0); });
   }
   function pfLoop(now) {
     if (!pfAuto) return;
@@ -79,6 +79,26 @@
   function pfStart() { if (pfAuto || !pf) return; pfAuto = true; pfT0 = performance.now(); pfShow(0, 0); if (!REDUCED) pfRaf = requestAnimationFrame(pfLoop); else pfShow(pfI, 1); }
   function pfStop() { pfAuto = false; cancelAnimationFrame(pfRaf); pfRaf = 0; }
   function pfGo(k) { pfT0 = performance.now(); pfShow(k, 0); if (!pfRaf && !REDUCED) pfRaf = requestAnimationFrame(pfLoop); }
+  // 12 déc. : « premiers signes » : un chiffre à la fois, la barre se remplit, 3 s par chiffre, en boucle tant que le bloc est visible ; on touche un segment pour changer
+  { const ka = $('ka');
+    if (ka) {
+      const its = [...ka.querySelectorAll('.ka-it')], segs = [...ka.querySelectorAll('.ka-s')], MS = 3000;
+      let i = 0, t0 = 0;
+      const show = (k, f) => {
+        if (k !== i) { its.forEach((e, n) => e.classList.toggle('on', n === k)); i = k; }
+        segs.forEach((s, n) => { s.classList.toggle('cur', n === k); s.classList.toggle('done', n < k); s.style.setProperty('--f', n < k ? 1 : n === k ? f.toFixed(3) : 0); });
+      };
+      const vis = () => { const a = getComputedStyle(ovNext), b = getComputedStyle(ka); return a.visibility === 'visible' && +a.opacity > 0.5 && b.visibility === 'visible' && +b.opacity > 0.6; };
+      const tick = now => {
+        if (!vis()) { t0 = 0; if (i !== 0 || segs[0].style.getPropertyValue('--f') !== '0.000') show(0, 0); }
+        else { if (!t0) t0 = now; const f = (now - t0) / MS; if (f >= 1) { t0 = now; show((i + 1) % its.length, 0); } else show(i, REDUCED ? 1 : f); }
+        requestAnimationFrame(tick);
+      };
+      segs.forEach((s, k) => s.addEventListener('click', e => { e.stopPropagation(); t0 = performance.now(); show(k, 0); }));
+      ['touchstart', 'touchend', 'pointerdown', 'wheel'].forEach(ev => ka.querySelector('.ka-seg').addEventListener(ev, e => e.stopPropagation(), { passive: true }));
+      requestAnimationFrame(tick);
+    }
+  }
   pfSegs.forEach((sg, k) => sg.addEventListener('click', e => { e.stopPropagation(); if (pfAuto) pfGo(k); }));
 
   lay.hidden = true; marksBox.hidden = true;
@@ -454,7 +474,6 @@
       .to(S, { zoom: 1, duration: 1.6, ease: 'sine.inOut' }, 'choix+=0.2')
       .to(S, { dive: 1, duration: 0.9, ease: 'sine.inOut' }, '<0.5')
       .to(nextEls, { autoAlpha: 1, y: 0, duration: 0.35, stagger: 0.08 }, '<0.3')
-      .to(ovNext.querySelector('.kpis') || {}, { borderTopColor: 'rgba(244,241,236,0.28)', duration: 0.35 }, '<0.2')
       .addLabel('texte');
     tl.pause(); GS = tl;
     document.documentElement.classList.add('steps');
