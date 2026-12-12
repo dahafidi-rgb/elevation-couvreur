@@ -59,10 +59,10 @@
   const sideBox = $('side'), SIDE = (location.search.match(/cote=([abc])/) || [, 'b'])[1];
   sideBox.querySelectorAll('.side-v').forEach(v => { if (v.dataset.v !== SIDE) v.remove(); });
   const sideEls = [...sideBox.querySelectorAll('.side-v > h2, li, .side-v > p, .pf')];
-  // 12 déc. : points forts version A : un grand mot à la fois ; avance avec le toit qui s'ouvre, puis tout seul toutes les 3 s
+  // 12 déc. : points forts version A : un grand mot à la fois ; démarre une fois le toit ouvert, puis tout seul toutes les 4 s
   const pf = $('pf'), pfIts = pf ? [...pf.querySelectorAll('.pf-it')] : [], pfSegs = pf ? [...pf.querySelectorAll('.pf-s')] : [], pfN = $('pfN');
   let pfI = 0, pfAuto = false, pfT0 = 0, pfRaf = 0;
-  const PF_MS = 3000;
+  const PF_MS = 4000;   // 4 s par point : le temps de lire la phrase
   function pfShow(i, f) {
     if (!pf) return;
     if (i !== pfI) { pfIts.forEach((e, k) => e.classList.toggle('on', k === i)); pfI = i; pfN.textContent = '0' + (i + 1); }
@@ -71,12 +71,15 @@
   function pfLoop(now) {
     if (!pfAuto) return;
     const f = (now - pfT0) / PF_MS;
-    if (f >= 1) { pfT0 = now; pfShow((pfI + 1) % pfIts.length, 0); } else pfShow(pfI, f);
+    if (f < 1) pfShow(pfI, f);
+    else if (pfI < pfIts.length - 1) { pfT0 = now; pfShow(pfI + 1, 0); }
+    else { pfShow(pfI, 1); pfRaf = 0; return; }   // le 5e point reste affiché ; le geste suivant referme le toit
     pfRaf = requestAnimationFrame(pfLoop);
   }
-  function pfStart() { if (pfAuto || !pf) return; pfAuto = true; pfT0 = performance.now() - PF_MS * 0.3; if (!REDUCED) pfRaf = requestAnimationFrame(pfLoop); else pfShow(pfI, 1); }
-  function pfStop() { pfAuto = false; cancelAnimationFrame(pfRaf); }
-  pfSegs.forEach((sg, k) => sg.addEventListener('click', e => { e.stopPropagation(); if (!pfAuto) return; pfT0 = performance.now(); pfShow(k, 0); }));
+  function pfStart() { if (pfAuto || !pf) return; pfAuto = true; pfT0 = performance.now(); pfShow(0, 0); if (!REDUCED) pfRaf = requestAnimationFrame(pfLoop); else pfShow(pfI, 1); }
+  function pfStop() { pfAuto = false; cancelAnimationFrame(pfRaf); pfRaf = 0; }
+  function pfGo(k) { pfT0 = performance.now(); pfShow(k, 0); if (!pfRaf && !REDUCED) pfRaf = requestAnimationFrame(pfLoop); }
+  pfSegs.forEach((sg, k) => sg.addEventListener('click', e => { e.stopPropagation(); if (pfAuto) pfGo(k); }));
 
   lay.hidden = true; marksBox.hidden = true;
   items.forEach((li, i) => li.style.setProperty('--d', (i * 0.3).toFixed(2) + 's'));   // un texte après l'autre, pendant que les couches sortent
@@ -342,7 +345,7 @@
     if (!GS) return;
     if (pf) {   // points forts : suivent l'ouverture du toit (0,55 s → 2,45 s), puis défilent seuls une fois le toit ouvert
       const t = GS.time(), o = GS.labels.ouvert;
-      if (t < o - 0.001) { pfStop(); const u = clamp((t - 0.55) / 1.9, 0, 0.99999) * pfIts.length; pfShow(Math.floor(u), u % 1); }
+      if (t < o - 0.001) { pfStop(); pfShow(0, 0); }   // pendant l'ouverture : le 1er point seul, immobile (lisible) ; la suite ne démarre qu'une fois le toit ouvert
       else if (t <= o + 0.05) pfStart(); else pfStop();
     }
     const k = Math.round(S.frame);
@@ -372,6 +375,8 @@
   }
   function stepTo(dir) {
     if (st.anim || page !== 'accueil' || !GS || !st.locked) return;
+    // 12 déc. : toit ouvert, un geste vers le bas = point fort suivant ; après le 5e, le geste referme le toit
+    if (dir > 0 && LABS[st.stage] === 'ouvert' && pfAuto && pfI < pfIts.length - 1) { pfGo(pfI + 1); return; }
     const n = st.stage + dir;
     if (n > LASTSTAGE) { setLock(false); window.scrollBy({ top: window.innerHeight * 0.8, behavior: 'smooth' }); return; }   // après les textes : le défilement normal revient, et la page descend tout de suite
     if (n < 0) return;
@@ -411,7 +416,7 @@
     const { gsap } = window;
     fEase = gsap.parseEase('sine.inOut');
     stage.classList.add('gs'); stage.classList.remove('open', 'intro'); locked = false;
-    const closeWords = [...document.querySelectorAll('#ovClose span')]; gsap.set(closeWords, { autoAlpha: 0, y: 18 }); gsap.set('#ovClose', { autoAlpha: 1 });
+    // 12 déc. : plus de phrase pendant la fermeture du toit
     const lis = items.slice(0, 7), lns = [...svg.querySelectorAll('.ln')], pts = [...svg.querySelectorAll('.pt')];
     gsap.set(sideEls, { autoAlpha: 0, y: 14 });
     gsap.set(nextEls, { autoAlpha: 0, y: 26 }); gsap.set(ovNext, { autoAlpha: 1 });
@@ -438,9 +443,6 @@
       .to(sideEls, { autoAlpha: 0, duration: 0.2, stagger: 0.01 }, 'ouvert+=0.05')
       .to(S, { hi: 0, duration: 0.15 }, '<')
       .to(S, { frame: 0, duration: 2.4, ease: 'sine.inOut', snap: { frame: 1 } }, 'ouvert+=0.3')
-      // la descente : une phrase s'écrit pendant que le toit se referme, puis s'efface avant la plongée
-      .to(closeWords, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.6, ease: 'power2.out' }, 'ouvert+=0.45')
-      .to(closeWords, { autoAlpha: 0, y: -14, duration: 0.35, stagger: 0.04 }, 'ouvert+=2.55')
       // toit refermé et immobile : on repasse en fondu sur la vraie photo, juste avant la plongée
       .to(S, { veil: 0, duration: 1.4 }, 'ouvert+=0.8')
       // toit refermé : l'écran « Qu’avez-vous remarqué ? » apparaît sur la photo du toit fermé
