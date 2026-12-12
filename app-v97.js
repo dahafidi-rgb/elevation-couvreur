@@ -58,7 +58,26 @@
   // 10 déc. : les noms des couches sont retirés ; un seul texte fixe à la place (version choisie par ?cote=a|b|c)
   const sideBox = $('side'), SIDE = (location.search.match(/cote=([abc])/) || [, 'b'])[1];
   sideBox.querySelectorAll('.side-v').forEach(v => { if (v.dataset.v !== SIDE) v.remove(); });
-  const sideEls = [...sideBox.querySelectorAll('h2, li, p')];
+  const sideEls = [...sideBox.querySelectorAll('.side-v > h2, li, .side-v > p, .pf')];
+  // 12 déc. : points forts version A : un grand mot à la fois ; avance avec le toit qui s'ouvre, puis tout seul toutes les 3 s
+  const pf = $('pf'), pfIts = pf ? [...pf.querySelectorAll('.pf-it')] : [], pfSegs = pf ? [...pf.querySelectorAll('.pf-s')] : [], pfN = $('pfN');
+  let pfI = 0, pfAuto = false, pfT0 = 0, pfRaf = 0;
+  const PF_MS = 3000;
+  function pfShow(i, f) {
+    if (!pf) return;
+    if (i !== pfI) { pfIts.forEach((e, k) => e.classList.toggle('on', k === i)); pfI = i; pfN.textContent = '0' + (i + 1); }
+    pfSegs.forEach((sg, k) => { sg.classList.toggle('done', k < i); sg.classList.toggle('cur', k === i); sg.style.setProperty('--f', k < i ? 1 : k === i ? f.toFixed(3) : 0); });
+  }
+  function pfLoop(now) {
+    if (!pfAuto) return;
+    const f = (now - pfT0) / PF_MS;
+    if (f >= 1) { pfT0 = now; pfShow((pfI + 1) % pfIts.length, 0); } else pfShow(pfI, f);
+    pfRaf = requestAnimationFrame(pfLoop);
+  }
+  function pfStart() { if (pfAuto || !pf) return; pfAuto = true; pfT0 = performance.now() - PF_MS * 0.3; if (!REDUCED) pfRaf = requestAnimationFrame(pfLoop); else pfShow(pfI, 1); }
+  function pfStop() { pfAuto = false; cancelAnimationFrame(pfRaf); }
+  pfSegs.forEach((sg, k) => sg.addEventListener('click', e => { e.stopPropagation(); if (!pfAuto) return; pfT0 = performance.now(); pfShow(k, 0); }));
+
   lay.hidden = true; marksBox.hidden = true;
   items.forEach((li, i) => li.style.setProperty('--d', (i * 0.3).toFixed(2) + 's'));   // un texte après l'autre, pendant que les couches sortent
 
@@ -113,12 +132,13 @@
     const cx = lerp(a.x + a.w / 2, b.x + b.w / 2, s), cy = lerp(a.y + a.h / 2, b.y + b.h / 2, s);
     return { x: cx - w / 2, y: cy - h / 2, w, h };
   }
+  const SHIFT = 0;   // 12 déc. : la barre du haut est transparente, la photo monte jusqu’en haut de l’écran (plus de bande noire sous le logo)
   function cameraAt(u, openness) {
     const a = fullView();
     // fenêtre large et basse : la vue monte avec le toit pour que la couche du haut reste à l'écran
     if (a.y > 0) a.y *= 1 - easeInOut(clamp(openness, 0, 1));
     // téléphone : quand le toit s'ouvre, toute l'image descend sous l'en-tête pour que le haut du toit reste visible
-    if (W < 900 && H > W) a.y -= ((H >= 720 ? Math.min(130, H * 0.13) : H * 0.05) * a.w / W) * easeInOut(clamp(openness, 0, 1));
+    if (W < 900 && H > W) a.y -= ((H >= 720 ? Math.min(130, H * 0.13) : H * 0.05) * a.w / W) * SHIFT * easeInOut(clamp(openness, 0, 1));
     if (u < Z.zoom[0]) return a;
     const closed = 1 - clamp(openness * 3, 0, 1);              // on ne zoome que lorsque le toit est refermé
     return mix(a, targetView(), easeInOut(clamp((u - Z.zoom[0]) / (Z.zoom[1] - Z.zoom[0]), 0, 1)) * closed);
@@ -320,6 +340,11 @@
   window.__drawGS = () => drawGS();
   function drawGS() {
     if (!GS) return;
+    if (pf) {   // points forts : suivent l'ouverture du toit (0,55 s → 2,45 s), puis défilent seuls une fois le toit ouvert
+      const t = GS.time(), o = GS.labels.ouvert;
+      if (t < o - 0.001) { pfStop(); const u = clamp((t - 0.55) / 1.9, 0, 0.99999) * pfIts.length; pfShow(Math.floor(u), u % 1); }
+      else if (t <= o + 0.05) pfStart(); else pfStop();
+    }
     const k = Math.round(S.frame);
     if (!st.anim) prefetch(k, gsDir);
     play = S.frame;
@@ -328,7 +353,7 @@
     const a = fullView(), op = easeInOut(clamp(S.frame / LAST, 0, 1));
     if (a.y > 0) a.y *= 1 - op;
     // téléphone : quand le toit s'ouvre, l'image descend sous l'en-tête pour que le haut du toit reste visible
-    if (W < 900 && H > W) a.y -= ((H >= 720 ? Math.min(130, H * 0.13) : H * 0.05) * a.w / W) * op;
+    if (W < 900 && H > W) a.y -= ((H >= 720 ? Math.min(130, H * 0.13) : H * 0.05) * a.w / W) * SHIFT * op;
     const cam = mix(a, targetView(), easeInOut(clamp(S.zoom, 0, 1)));
     render(0, k, cam);
     const d = window.__drawn | 0;

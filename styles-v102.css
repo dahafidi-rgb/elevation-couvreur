@@ -869,3 +869,33 @@ body::after{background:none}
 .top.solid.on-cine{background:transparent;border-bottom-color:transparent}
 .top.solid.on-cine .brand{text-shadow:0 1px 18px rgba(0,0,0,.45)}
 .top.solid.on-cine .tel,.top.solid.on-cine .menu-btn{background:rgba(11,12,14,.35);color:var(--ink)}
+
+/* ===== 12 déc. : points forts, version A choisie par Dalil : un grand mot à la fois + barre en 5 segments
+   (avance avec le toit qui s'ouvre, puis tout seul toutes les 3 s ; on touche un segment pour choisir) ===== */
+.side [data-v="b"] h2{font-size:clamp(24px,min(2.2vw,4.2vh),32px);line-height:1.08;max-width:18em;margin-bottom:clamp(14px,2.6vh,26px)}
+.pf{pointer-events:auto}
+.pf-cnt{font-family:var(--disp);font-size:15px;letter-spacing:.02em;color:rgba(244,241,236,.8);margin-bottom:4px}
+.pf-cnt span{color:#F4F1EC}
+.pf-stack{display:grid}
+.pf-it{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease,visibility 0s .18s}
+.pf-it.on{opacity:1;visibility:visible;transform:none;transition:opacity .38s ease .12s,transform .38s ease .12s,visibility 0s}
+.pf-big{font-family:var(--disp);font-weight:600;font-size:clamp(72px,min(10vw,18vh),150px);letter-spacing:-.05em;line-height:.9;margin:0 0 clamp(10px,2vh,18px) -.04em;white-space:nowrap;text-shadow:0 6px 40px rgba(0,0,0,.45)}
+.pf-it b{display:block;font-family:var(--disp);font-weight:600;font-size:clamp(19px,min(1.7vw,3.2vh),24px);letter-spacing:-.015em;line-height:1.15;margin-bottom:6px}
+.pf-it span{display:block;font-size:clamp(15px,min(1.25vw,2.4vh),18px);line-height:1.38;color:rgba(244,241,236,.86);max-width:28em}
+.pf-seg{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:clamp(18px,3.6vh,34px)}
+.pf-s{all:unset;cursor:pointer;display:block;padding:10px 0 4px;-webkit-tap-highlight-color:transparent}
+.pf-s i{display:block;height:6px;background:rgba(244,241,236,.22);position:relative;overflow:hidden}
+.pf-s i::after{content:"";position:absolute;inset:0;background:#F4F1EC;transform-origin:left;transform:scaleX(var(--f,0))}
+.pf-s.cur i::after{background:var(--cerise)}
+.pf-s span{display:block;font-family:var(--disp);font-size:15px;margin-top:10px;color:rgba(244,241,236,.5);text-shadow:0 1px 8px rgba(0,0,0,.6);white-space:nowrap}
+.pf-s.done span{color:rgba(244,241,236,.8)}
+.pf-s.cur span{color:#F4F1EC}
+.pf-s:focus-visible{outline:2px solid #F4F1EC;outline-offset:4px}
+.side:not(.wide) [data-v="b"] h2{font-size:clamp(22px,6.2vw,28px);margin-bottom:10px}
+.side:not(.wide) .pf-big{font-size:clamp(56px,19vw,80px);margin-bottom:8px}
+.side:not(.wide) .pf-it b{font-size:clamp(16px,4.6vw,19px)}
+.side:not(.wide) .pf-it span{display:block;font-size:clamp(14px,3.9vw,15.5px)}
+.side:not(.wide) .pf-seg{gap:6px;margin-top:14px}
+.side:not(.wide) .pf-s{padding:12px 0 2px}
+.side:not(.wide) .pf-s i{height:5px}
+.side:not(.wide) .pf-s span{font-size:12px;margin-top:6px}

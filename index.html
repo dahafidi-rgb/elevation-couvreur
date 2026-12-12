@@ -8,7 +8,7 @@
 <meta name="description" content="ÉLÉVATION, couvreur en Île-de-France : ardoise, zinguerie, isolation, charpente. Estimation en ligne, intervention sous 48 h en cas de fuite.">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles-v101.css">
+<link rel="stylesheet" href="styles-v102.css">
 </head>
 <body class="locked" data-page="accueil">
 
@@ -72,20 +72,31 @@
       </div>
 
       <!-- 10 déc. : à la place des noms des couches, un texte fixe (pas cliquable). Trois versions à comparer : ?cote=a, b ou c -->
-      <div class="side" id="side" aria-hidden="true">
+      <div class="side" id="side">
         <div class="side-v" data-v="a">
           <h2>Ce que nous faisons sur votre toit</h2>
           <ul><li>Couverture en ardoise, tuile et zinc</li><li>Recherche de fuites et bâchage</li><li>Zinguerie et gouttières</li><li>Isolation des combles</li><li>Charpente</li><li>Fenêtres de toit</li></ul>
         </div>
         <div class="side-v" data-v="b">
           <h2>Un appel suffit, on s’occupe du reste</h2>
-          <ul>
-            <li><b>Devis gratuit par téléphone</b><span>Vous décrivez le problème, on vous donne un prix.</span></li>
-            <li><b>Bâchage sous 48 h</b><span>En cas de fuite, la maison est protégée avant la réparation.</span></li>
-            <li><b>La même équipe du début à la fin</b><span>Celui qui fait le devis monte sur votre toit.</span></li>
-            <li><b>Photos avant et après</b><span>Vous voyez ce qui a été fait, même là où vous ne montez pas.</span></li>
-            <li><b>Assurance décennale</b><span>Vos travaux sont garantis dix ans.</span></li>
-          </ul>
+          <!-- 12 déc. : un point fort à la fois, qui avance avec le toit qui s'ouvre, puis tout seul toutes les 3 s (barre en 5 segments, façon stories) -->
+          <div class="pf" id="pf">
+            <div class="pf-cnt"><span id="pfN">01</span> / 05</div>
+            <div class="pf-stack">
+              <div class="pf-it on"><div class="pf-big">0 €</div><b>Devis gratuit par téléphone</b><span>Vous décrivez le problème, on vous donne un prix.</span></div>
+              <div class="pf-it"><div class="pf-big">48 h</div><b>Bâchage sous 48 h</b><span>En cas de fuite, la maison est protégée avant la réparation.</span></div>
+              <div class="pf-it"><div class="pf-big">1 équipe</div><b>La même équipe du début à la fin</b><span>Celui qui fait le devis monte sur votre toit.</span></div>
+              <div class="pf-it"><div class="pf-big">Photos</div><b>Photos avant et après</b><span>Vous voyez ce qui a été fait, même là où vous ne montez pas.</span></div>
+              <div class="pf-it"><div class="pf-big">10 ans</div><b>Assurance décennale</b><span>Vos travaux sont garantis dix ans.</span></div>
+            </div>
+            <div class="pf-seg">
+              <button type="button" class="pf-s cur" data-i="0" aria-label="Devis gratuit par téléphone"><i></i><span>0 €</span></button>
+              <button type="button" class="pf-s" data-i="1" aria-label="Bâchage sous 48 h"><i></i><span>48 h</span></button>
+              <button type="button" class="pf-s" data-i="2" aria-label="La même équipe du début à la fin"><i></i><span>1 équipe</span></button>
+              <button type="button" class="pf-s" data-i="3" aria-label="Photos avant et après"><i></i><span>Photos</span></button>
+              <button type="button" class="pf-s" data-i="4" aria-label="Assurance décennale"><i></i><span>10 ans</span></button>
+            </div>
+          </div>
         </div>
         <div class="side-v" data-v="c">
           <h2>Sous chaque ardoise, plusieurs couches protègent la maison du froid et de l’eau. Nous les vérifions toutes.</h2>
@@ -431,6 +442,6 @@
 <div class="loader" id="loader"><img src="assets/villa_small.jpg" alt=""><div class="bar"><i id="bar"></i></div></div>
 <noscript><p style="position:fixed;inset:auto 0 0 0;z-index:99;margin:0;padding:16px 20px;background:#f4f1ec;color:#0b0c0e;font:16px/1.4 system-ui,sans-serif">Ce site a besoin de JavaScript pour s'afficher. Vous pouvez nous joindre au 01 84 00 00 00.</p></noscript>
 <script src="assets/js/gsap-3.13.0.min.js"></script>
-<script src="app-v96.js"></script>
+<script src="app-v97.js"></script>
 </body>
 </html>
