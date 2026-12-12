@@ -859,3 +859,13 @@ body::after{background:none}
 .top.solid.on-cine{background:#0b0c0e}
 .top.solid.on-cine .brand{text-shadow:none}
 .top.solid.on-cine .tel,.top.solid.on-cine .menu-btn{background:rgba(11,12,14,.78);color:var(--ink)}
+
+/* ===== 12 déc. : palette bleu marine #1B2A41 + blanc cassé #F5F3EE ; JAMAIS de bande noire sous le logo sur la scène du toit ===== */
+:root{
+  --ink:#1B2A41; --mute:rgba(27,42,65,.74); --faint:rgba(27,42,65,.6);
+  --line:rgba(27,42,65,.14); --line2:rgba(27,42,65,.26);
+}
+.btn.dark{background:#1B2A41}
+.top.solid.on-cine{background:transparent;border-bottom-color:transparent}
+.top.solid.on-cine .brand{text-shadow:0 1px 18px rgba(0,0,0,.45)}
+.top.solid.on-cine .tel,.top.solid.on-cine .menu-btn{background:rgba(11,12,14,.35);color:var(--ink)}
