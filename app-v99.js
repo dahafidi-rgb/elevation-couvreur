@@ -40,6 +40,7 @@
   const easeInOut = u => u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
   const lerp = (a, b, t) => a + (b - a) * t;
   const $ = id => document.getElementById(id);
+  const SIMPLE = document.body.classList.contains('simple');   // version simple : pas de toit qui s'ouvre, la page défile normalement
   const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const canvas = $('c'), ctx = canvas.getContext('2d', { alpha: false });
@@ -497,7 +498,12 @@
   /* ---------- gestes : une seule entrée par type, aucune autre logique de défilement ---------- */
   // 10 déc. : tant que la barre du haut est sur la scène sombre du toit, elle reste sombre ; le gris clair n'arrive qu'avec la suite de la page
   const cineEl = $('cine');
-  function topTone() { const onCine = page === 'accueil' && cineEl.getBoundingClientRect().bottom > topBar.offsetHeight; topBar.classList.toggle('on-cine', onCine); }
+  function topTone() {
+    // version simple : barre transparente tout en haut sur la photo, pleine dès qu'on descend (sinon le logo passe sur le formulaire)
+    const onCine = page === 'accueil' && (SIMPLE ? window.scrollY < 40 : cineEl.getBoundingClientRect().bottom > topBar.offsetHeight);
+    topBar.classList.toggle('on-cine', onCine);
+    if (SIMPLE && page === 'accueil') { topBar.classList.toggle('solid', !onCine); dock.classList.toggle('on', !onCine); }
+  }
   window.addEventListener('scroll', topTone, { passive: true });
   window.addEventListener('resize', topTone);
   let topSince = 0;
@@ -655,7 +661,7 @@
     if (locked) { if (open && openSince && t - openSince > 2000) { locked = false; lockDone = true; } else again = true; }
     if (again) requestAnimationFrame(loop); else { running = false; lastT = 0; }
   }
-  function request() { if (!ready || running || page !== 'accueil') return; running = true; requestAnimationFrame(loop); }
+  function request() { if (SIMPLE || !ready || running || page !== 'accueil') return; running = true; requestAnimationFrame(loop); }
   function resize() {
     if (page !== 'accueil') return;
     dpr = Math.min(window.devicePixelRatio || 1, 2.5);
@@ -670,7 +676,7 @@
   const holdY = () => Z.holdU / Z.total * Math.max(1, scene.offsetHeight - window.innerHeight);
   // premier geste vers le bas : le toit s'ouvre et la page attend que toutes les couches soient affichées
   function onScroll() {
-    if (ready && page === 'accueil') {
+    if (!SIMPLE && ready && page === 'accueil') {
       const u = progressU();
       // téléphone : jamais de blocage, le doigt garde la main ; ordinateur : la page attend les couches
       if (!GS && !phone() && !lockDone && !locked && prevU < Z.openAt && u >= Z.openAt) locked = true;
@@ -1036,10 +1042,11 @@
       // la page s'ouvre tout de suite sur la villa nette et le titre
       ready = true;
       $('loader').classList.add('done'); document.body.classList.remove('locked');
-      initGS();
+      if (!SIMPLE) initGS();
       const h = fromHash(); if (h.p !== 'accueil') go(h.p, false, h.arg); else { camU = progressU(); prevU = camU; resize(); }
       window.__ready = true;
       // les images du toit arrivent pendant que le visiteur lit ; si un geste arrive avant la fin, une barre fine patiente (voir stepTo)
+      if (SIMPLE) return;   // version simple : on ne télécharge pas les images du toit
       let next = 1;
       const worker = async () => { while (next <= LAST) { const i = next++; try { const r = await fetch(`assets/${SET}/${pad3(i)}.webp`); if (r.ok) blobs[i] = await r.blob(); } catch (e) { /* image absente : on garde la précédente */ } dlCount++; if (i <= 14) decode(i); } };
       return Promise.all(Array.from({ length: 8 }, worker));

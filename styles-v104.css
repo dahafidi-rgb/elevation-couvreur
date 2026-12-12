@@ -961,3 +961,31 @@ body::after{background:none}
 }
 .ka-s i::after{transition:transform .45s cubic-bezier(.2,.7,.2,1),background-color .3s ease}
 .ov.close p{color:#F4F1EC}
+
+/* ===== Version simple (simple.html) : photo fixe en plein écran, titre à gauche, devis à droite ===== */
+.simple .cine{display:none!important}
+.sh{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px var(--pad) 48px;color:#F4F1EC;overflow:hidden;background:#0b0c0e}
+.sh-bg{position:absolute;inset:0;background:url(assets/villa.jpg) 30% 50%/cover no-repeat}
+.sh-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,10,14,.78) 0%,rgba(8,10,14,.55) 45%,rgba(8,10,14,.25) 100%)}
+.sh .pick-in{position:relative;z-index:1}
+.sh .pick-l{display:block}
+.sh .pick-l h1{font-family:var(--disp);font-weight:600;font-size:clamp(40px,min(5vw,8.6vh),78px);line-height:1;letter-spacing:-.035em;max-width:12ch;text-wrap:balance;text-shadow:0 2px 40px rgba(0,0,0,.5)}
+.sh .pick-l p{margin-top:20px;font-size:clamp(16px,1.25vw,19px);line-height:1.45;color:rgba(244,241,236,.9);max-width:38ch;text-shadow:0 1px 16px rgba(0,0,0,.6)}
+.sh-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.sh-cta a{display:inline-flex;flex-direction:column;justify-content:center;height:60px;padding:0 22px;font-weight:600;font-size:17px;line-height:1.15;transition:background .25s,border-color .25s}
+.sh-cta a small{font-weight:400;font-size:13px;opacity:.85}
+.sh-cta .c1{background:var(--cerise);color:#F4F1EC}
+.sh-cta .c1:hover{background:#962f45}
+.sh-cta .c2{border:1px solid rgba(244,241,236,.5);color:#F4F1EC}
+.sh-cta .c2:hover{border-color:#F4F1EC}
+.sh-cta a:focus-visible{outline:2px solid #F4F1EC;outline-offset:3px}
+.sh-ok{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:rgba(244,241,236,.9)}
+.sh-ok li::before{content:"✓";margin-right:8px;color:#F4F1EC}
+.sh .pick-card{pointer-events:auto;background:#F5F3EE;scroll-margin-top:90px}
+@media (max-width:760px){
+ .sh{padding:96px 20px 32px}
+ .sh .pick-in{grid-template-columns:1fr;gap:28px}
+ .sh-bg::after{background:linear-gradient(180deg,rgba(8,10,14,.72),rgba(8,10,14,.55) 60%,rgba(8,10,14,.75))}
+ .sh .pick-l h1{font-size:clamp(34px,10vw,44px)}
+ .sh-cta a{height:56px;padding:0 18px;font-size:16px}
+}

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ÉLÉVATION, couvreur en Île-de-France</title>
+<meta name="description" content="ÉLÉVATION, couvreur en Île-de-France : ardoise, zinguerie, isolation, charpente. Estimation en ligne, intervention sous 48 h en cas de fuite.">
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles-v104.css">
+</head>
+<body class="locked simple" data-page="accueil">
+
+<header class="top" id="top">
+  <a class="brand" href="#accueil" data-go="accueil">ÉLÉVATION</a>
+  <div class="top-r">
+    <a class="tel" href="tel:+33184000000"><i data-icon="phone"></i><span>01 84 00 00 00</span></a>
+    <a class="top-urg" href="#urgence" data-go="urgence">Urgence fuite</a>
+    <a class="top-cta" href="#estimation" data-go="estimation" aria-label="Estimer mes travaux"><span class="cta-l">Estimer mes travaux</span><span class="cta-s">Estimation</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><i data-icon="menu"></i><span>Menu</span></button>
+  </div>
+</header>
+<nav class="menu" id="menu" hidden>
+  <button class="menu-close" id="menuClose" aria-label="Fermer le menu"><i data-icon="x"></i></button>
+  <a href="#accueil" data-go="accueil">Accueil</a>
+  <a href="#histoire" data-go="histoire">Notre histoire</a>
+  <a href="#prestations" data-go="prestations">Prestations</a>
+  <a href="#realisations" data-go="realisations">Nos réalisations</a>
+  <a href="#urgence" data-go="urgence">Urgence fuite</a>
+  <a href="#estimation" data-go="estimation">Estimation et rendez-vous</a>
+  <a href="#avis" data-go="avis">Avis</a>
+  <a href="#contact" data-go="contact">Contact</a>
+</nav>
+
+<main>
+<!-- ======================= ACCUEIL ======================= -->
+<div class="page" data-page="accueil">
+  <!-- Version simple : pas de toit qui s'ouvre, une photo fixe, le titre et la demande de devis tout de suite -->
+  <section class="sh" id="sh" aria-label="Accueil">
+    <div class="sh-bg" aria-hidden="true"></div>
+    <div class="pick-in">
+          <div class="pick-l"><h1>Votre toit fuit ou s’abîme ? Un couvreur passe sous 48 h.</h1><p>ÉLÉVATION, couvreur à Suresnes. Un seul numéro, joignable 7 j/7, pour les Hauts-de-Seine et les Yvelines.</p><div class="sh-cta"><a class="c1" href="tel:+33184000000">01 84 00 00 00<small>Appel direct, 7 j/7</small></a><a class="c2" href="#pickForm">Devis gratuit<small>Réponse sous 24 h</small></a></div><ul class="sh-ok"><li>Garantie décennale</li><li>Photos avant et après</li><li>Bâchage sous 48 h</li></ul></div>
+          <form class="pick-card" id="pickForm" novalidate>
+            <h3>Demandez votre devis gratuit</h3>
+            <div class="pick-rate"><img src="assets/google-g.png" alt="" width="26" height="26"><span><span class="st" aria-hidden="true">★★★★★</span> <b>4,9</b><small>sur Google · 87 avis (exemple)</small></span></div>
+            <div class="pick-prog"><button type="button" class="pick-back" hidden><i data-icon="arrow-left"></i>Retour</button><span class="bar"><i></i></span><span class="pick-n">Étape 1 sur 3</span></div>
+            <div class="pick-step" data-s="1"><h4>Qu’avez-vous remarqué ?</h4><div class="pick-grid"><button type="button" data-need="reparation"><img src="assets/ph/presta-fuites.jpg" alt="" decoding="async"><span>Fuite ou infiltration</span></button><button type="button" data-need="reparation"><img src="assets/ph/presta-travaux-sur-corde.jpg" alt="" decoding="async"><span>Ardoises cassées ou glissées</span></button><button type="button" data-need="reparation"><img src="assets/ph/presta-zinguerie.jpg" alt="" decoding="async"><span>Faîtage, rives ou zinguerie</span></button><button type="button" data-need="entretien"><img src="assets/ph/presta-nettoyage.jpg" alt="" decoding="async"><span>Ardoises usées ou moussues</span></button><button type="button" data-need="refection"><img src="assets/ph/presta-couverture.jpg" alt="" decoding="async"><span>Toiture à refaire</span></button><button type="button" data-need=""><img src="assets/ph/presta-charpente.jpg" alt="" decoding="async"><span>Autre ou à préciser</span></button></div></div>
+            <div class="pick-step" data-s="2" hidden><h4>Où se situe le chantier ?</h4><label class="pick-f"><span>Commune</span><input name="commune" autocomplete="address-level2" placeholder="Par exemple : Suresnes"></label><button type="submit" class="btn">Continuer</button></div>
+            <div class="pick-step" data-s="3" hidden><h4>Comment vous joindre ?</h4><label class="pick-f"><span>Téléphone</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78"></label><label class="pick-f"><span>Votre e-mail</span><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="prenom.nom@exemple.fr"></label><button type="submit" class="btn">Demander mon devis gratuit</button></div>
+            <div class="pick-step pick-ok" data-s="4" hidden><h4>Demande complétée</h4><p id="pickMsg">En situation réelle, un couvreur vous rappelle sous 24 h.</p><div class="pick-price" id="pickPrice"></div><div class="pick-acts"><a class="btn" id="pickMore" href="#estimation" data-go="estimation">Affiner mon estimation <i data-icon="arrow-up-right"></i></a><button type="button" class="pick-redo" id="pickRedo"><i data-icon="arrow-left"></i>Refaire une demande</button></div><small>Site de démonstration : rien n'est envoyé ni enregistré.</small></div>
+            <div class="pick-foot"><span class="pick-free"><i data-icon="check"></i>100 % gratuit · sans engagement</span><a class="pick-tel" href="tel:+33184000000"><i data-icon="phone"></i><span><b>01 84 00 00 00</b><small>Appel direct · 7 j/7</small></span></a></div>
+          </form>
+        </div>
+  </section>
+  <section class="cine" id="cine" hidden aria-label="Le toit, couche par couche">
+    <div class="stage" id="stage">
+      <canvas id="c"></canvas>
+
+      <div class="ov hero" id="ovHero">
+        <h1>Couvreur familial en Île-de-France</h1>
+        <p class="lead">ÉLÉVATION répare les fuites, refait les toits en ardoise, tuile et zinc, et isole les combles. Un appel suffit pour obtenir votre devis gratuit.</p>
+        <div class="hero-act">
+          <a class="btn" href="#estimation" data-go="estimation"><span>Estimer mes travaux</span></a>
+          <a class="hero-rate" href="#avis" data-go="avis" aria-label="Note de 4,9 sur 5 d'après 87 avis Google, avis d'exemple"><img class="g-logo" src="assets/google-g.png" alt="" width="24" height="24"><span class="stars" aria-hidden="true">★★★★★</span><b>4,9/5</b><span class="hr-t">sur 87 avis Google<small>exemple</small></span></a>
+        </div>
+        <div class="hint" aria-hidden="true"><span></span>Faites défiler pour ouvrir le toit</div>
+      </div>
+
+      <!-- Toit ouvert : toutes les couches, chacune avec son repère -->
+      <div class="marks" id="marks" aria-hidden="true"></div>
+      <div class="lay" id="lay">
+        <ol id="layList">
+          <li><div><b>Ardoise naturelle</b><p>Chaque ardoise recouvre une partie du rang inférieur.</p></div></li>
+          <li><div><b>Liteaux</b><p>Ils soutiennent chaque rang d’ardoises.</p></div></li>
+          <li><div><b>Écran de sous-toiture</b><p>Il recueille l’eau qui se glisse sous la couverture.</p></div></li>
+          <li><div><b>Isolation</b><p>Elle ralentit les échanges de chaleur à travers le toit.</p></div></li>
+          <li><div><b>Pare-vapeur</b><p>Il limite le passage de vapeur d’eau vers l’isolant.</p></div></li>
+          <li><div><b>Charpente</b><p>Ses pièces de bois donnent au toit sa forme et sa pente.</p></div></li>
+          <li class="extra"><div><span class="xt">Les détails que cette vue ne montre pas</span>
+            <dl>
+              <div><dt>Contre-liteaux</dt><dd>ménagent une lame d’air sous l’ardoise</dd></div>
+              <div><dt>Crochets inox</dt><dd>maintiennent les ardoises en place</dd></div>
+              <div><dt>Ventilation</dt><dd>évacue l’humidité sous la couverture</dd></div>
+              <div><dt>Zinguerie</dt><dd>protège les raccords et guide l’eau</dd></div>
+            </dl></div></li>
+        </ol>
+        <div class="lay-head"><h2>De la charpente à l’ardoise</h2><p>La couverture se referme. Seule l’ardoise reste visible.</p></div>
+      </div>
+
+      <!-- 10 déc. : à la place des noms des couches, un texte fixe (pas cliquable). Trois versions à comparer : ?cote=a, b ou c -->
+      <div class="side" id="side">
+        <div class="side-v" data-v="a">
+          <h2>Ce que nous faisons sur votre toit</h2>
+          <ul><li>Couverture en ardoise, tuile et zinc</li><li>Recherche de fuites et bâchage</li><li>Zinguerie et gouttières</li><li>Isolation des combles</li><li>Charpente</li><li>Fenêtres de toit</li></ul>
+        </div>
+        <div class="side-v" data-v="b">
+          <h2>Un appel suffit, on s’occupe du reste</h2>
+          <!-- 12 déc. : les 5 points d'un coup (lisibles avec un seul geste), grands mots à gauche, ligne au milieu qui descend avec eux pendant l'ouverture du toit -->
+          <ol class="pf2">
+            <li><div class="w">0 €</div><div class="t"><b>Devis gratuit par téléphone</b><span>Vous décrivez le problème, on vous donne un prix.</span></div></li>
+            <li><div class="w">48 h</div><div class="t"><b>Bâchage sous 48 h</b><span>En cas de fuite, la maison est protégée avant la réparation.</span></div></li>
+            <li><div class="w">1 équipe</div><div class="t"><b>La même équipe du début à la fin</b><span>Celui qui fait le devis monte sur votre toit.</span></div></li>
+            <li><div class="w">Photos</div><div class="t"><b>Photos avant et après</b><span>Vous voyez ce qui a été fait, même là où vous ne montez pas.</span></div></li>
+            <li><div class="w">10 ans</div><div class="t"><b>Assurance décennale</b><span>Vos travaux sont garantis dix ans.</span></div></li>
+          </ol>
+        </div>
+        <div class="side-v" data-v="c">
+          <h2>Sous chaque ardoise, plusieurs couches protègent la maison du froid et de l’eau. Nous les vérifions toutes.</h2>
+          <p>Devis gratuit par téléphone au 01 84 00 00 00</p>
+        </div>
+      </div>
+
+      
+      <div class="roofbar" id="roofBar" aria-hidden="true"><i></i></div>
+      <div class="ov close" id="ovClose" aria-hidden="true"><p><span>L’ardoise</span> <span>peut durer</span> <span>cent ans.</span></p></div>
+
+      <!-- Toit refermé : demande de devis en 3 étapes, sur le modèle des sites de couvreurs qui convertissent -->
+      <div class="ov pick" id="ovPick">
+        
+      </div>
+
+      <!-- Le zoom final plonge dans l'ardoise ; la suite s'écrit pendant le zoom -->
+      <div class="ov next" id="ovNext">
+        <div class="wrap">
+          <h2 data-in="0">Les premiers signes se voient à l’étage</h2>
+          <p data-in="1">Une auréole après la pluie, une chambre difficile à chauffer… Ce que vous observez chez vous nous aide à orienter la visite.</p>
+          <!-- Chiffres de démonstration, à valider avec l'entreprise. Un chiffre à la fois, barre en 4 segments -->
+          <div class="ka" id="ka" data-in="2">
+            <div class="ka-stack">
+              <div class="ka-it on"><div class="ka-big">100<small> ans</small></div><p>de durée de vie possible pour une ardoise naturelle</p></div>
+              <div class="ka-it"><div class="ka-big">30 %</div><p>des pertes de chaleur peuvent se faire par un toit peu isolé</p></div>
+              <div class="ka-it"><div class="ka-big">1</div><p>ardoise cassée peut laisser passer l’eau sous la couverture</p></div>
+              <div class="ka-it"><div class="ka-big">48 h</div><p>pour une intervention en cas de fuite</p></div>
+            </div>
+            <div class="ka-seg">
+              <button type="button" class="ka-s cur" aria-label="100 ans"><i></i><span>100 ans</span></button>
+              <button type="button" class="ka-s" aria-label="30 %"><i></i><span>30 %</span></button>
+              <button type="button" class="ka-s" aria-label="1 ardoise"><i></i><span>1 ardoise</span></button>
+              <button type="button" class="ka-s" aria-label="48 h"><i></i><span>48 h</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Urgence fuite : premier bloc après le toit -->
+  <section class="urg home-urg" aria-label="Urgence fuite">
+    <div class="wrap"><div class="sec-top"><span>Urgence fuite</span></div></div>
+    <div class="wrap urg-in">
+      <div class="urg-l">
+        <h2>Une fuite ? Protégeons d’abord la maison.</h2>
+        <p>Si l’eau s’infiltre, nous bâchons la zone exposée. Une fois la maison à l’abri, nous vous expliquons la réparation à prévoir.</p>
+        <a class="ba-go" href="#urgence" data-go="urgence">Que faire en attendant <i data-icon="arrow-up-right"></i></a>
+      </div>
+      <div class="urg-tel">
+        <span>Appeler un couvreur</span>
+        <a href="tel:+33184000000">01 84 00 00 00</a>
+        <small>7 jours sur 7, intervention sous 48 h au plus tard</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bande de confiance -->
+  <section class="trust" aria-label="Nos engagements">
+    <div class="wrap">
+      <ul>
+        <li><i data-icon="check"></i>Estimation et devis gratuits</li>
+        <li><i data-icon="shield-check"></i>Assurance décennale</li>
+        <li><i data-icon="clock"></i>Intervention sous 48 h</li>
+        <li><i data-icon="house"></i>Toute l'Île-de-France</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Photos de chantier : chaque photo ouvre sa prestation -->
+  <section class="sec gal-sec">
+    <div class="wrap">
+      <div class="sec-head"><h2>Le métier en images</h2><p>Un rang d’ardoises, un raccord de zinc, une fenêtre dans la pente.</p></div>
+      <div class="gal">
+        <a class="g-it big" href="#prestation/couverture" data-go="prestation" data-arg="couverture"><img src="assets/ph/presta-couverture.jpg" alt="Couverture en ardoise" loading="lazy" decoding="async"><span>Couverture en ardoise</span></a>
+        <a class="g-it " href="#prestation/zinguerie" data-go="prestation" data-arg="zinguerie"><img src="assets/ph/presta-zinguerie.jpg" alt="Zinguerie" loading="lazy" decoding="async"><span>Zinguerie</span></a>
+        <a class="g-it " href="#prestation/charpente" data-go="prestation" data-arg="charpente"><img src="assets/ph/presta-charpente.jpg" alt="Charpente" loading="lazy" decoding="async"><span>Charpente</span></a>
+        <a class="g-it " href="#prestation/fenetres-de-toit" data-go="prestation" data-arg="fenetres-de-toit"><img src="assets/ph/presta-fenetres-de-toit.jpg" alt="Fenêtres de toit" loading="lazy" decoding="async"><span>Fenêtres de toit</span></a>
+        <a class="g-it " href="#prestation/isolation" data-go="prestation" data-arg="isolation"><img src="assets/ph/presta-isolation.jpg" alt="Isolation" loading="lazy" decoding="async"><span>Isolation</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Avant / après mis en avant, ouvre la page Réalisations -->
+  <section class="sec ba-sec">
+    <div class="wrap">
+      <div class="sec-head"><h2>Une toiture avant et après</h2><p>Faites glisser le curseur pour voir le même toit avant et après les travaux.</p></div>
+      <div class="ba" id="baHome">
+        <img class="ba-after" src="assets/ph/real-1-apres.jpg" alt="Le toit après les travaux" width="1600" height="1000" loading="lazy" decoding="async">
+        <div class="ba-clip"><img src="assets/ph/real-1-avant.jpg" alt="Le toit avant les travaux" width="1600" height="1000" loading="lazy" decoding="async"></div>
+        <span class="ba-tag l">Avant</span><span class="ba-tag r">Après</span>
+        <div class="ba-bar" aria-hidden="true"><i></i></div>
+        <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après">
+      </div>
+      <a class="ba-go" href="#realisations" data-go="realisations">Voir nos réalisations</a>
+    </div>
+  </section>
+
+  <!-- Avis : note et avis d'exemple, sur fond clair -->
+  <section class="sec avis-home light">
+    <div class="wrap avis-in">
+      <div class="avis-sum">
+        <h2>Après le chantier</h2>
+        <div class="rate"><b>4,9</b><div><span class="stars" aria-hidden="true">★★★★★</span><small>sur 5, d'après 87 avis Google</small></div></div>
+        <p class="avis-note">La note et les avis sont présentés à titre d’exemple.</p>
+        <a class="btn dark" href="#avis" data-go="avis">Voir tous les avis <i data-icon="arrow-up-right"></i></a>
+      </div>
+      <div class="rv-list">
+        <figure class="rv"><div class="rv-h"><span class="av" aria-hidden="true">M</span><div><b>M. B.</b><small>Suresnes · réfection ardoise et isolation</small></div></div><span class="rv-st" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>Ils ont refait notre toit en ardoise en trois semaines, comme prévu. Le soir, tout était rangé. Et maintenant, on a chaud à l’étage.</blockquote><figcaption>Il y a 2 semaines · Exemple d'avis</figcaption></figure>
+        <figure class="rv"><div class="rv-h"><span class="av" aria-hidden="true">L</span><div><b>Famille L.</b><small>Rueil-Malmaison · urgence fuite</small></div></div><span class="rv-st" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>On a vu l’eau couler près de la cheminée dimanche. Lundi, la bâche était posée. Mardi, la fuite était réparée.</blockquote><figcaption>Il y a 1 mois · Exemple d'avis</figcaption></figure>
+        <figure class="rv"><div class="rv-h"><span class="av" aria-hidden="true">C</span><div><b>C. D.</b><small>Saint-Cloud · isolation</small></div></div><span class="rv-st" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>On a fait isoler le toit par l’extérieur et poser deux fenêtres. On se sent bien mieux dans la maison. J’aime beaucoup les finitions en zinc.</blockquote><figcaption>Il y a 2 mois · Exemple d'avis</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Estimation : appel principal -->
+  <section class="sec est-home">
+    <div class="wrap">
+      <div class="sec-head"><h2>Votre budget en une minute</h2><p>Répondez à quatre questions pour situer votre budget. Si vous souhaitez aller plus loin, un couvreur vient prendre les mesures et établir le devis.</p></div>
+      <ol class="est-steps">
+        <li><span>1</span>Vous décrivez votre toit</li>
+        <li><span>2</span>Vous recevez une fourchette de prix</li>
+        <li><span>3</span>Visite et devis gratuits, sans engagement</li>
+      </ol>
+      <a class="btn" href="#estimation" data-go="estimation">Estimer mes travaux <i data-icon="arrow-up-right"></i></a>
+    </div>
+  </section>
+
+  <section class="sec idx-sec">
+    <div class="wrap">
+      <ol class="pages">
+        <li><a href="#histoire" data-go="histoire"><b>Notre histoire</b><small>Une famille de couvreurs en Île-de-France.</small></a></li>
+        <li><a href="#prestations" data-go="prestations"><b>Prestations</b><small>Les travaux que nous réalisons sur votre toit.</small></a></li>
+        <li><a href="#realisations" data-go="realisations"><b>Nos réalisations</b><small>Les chantiers en images, avant et après.</small></a></li>
+        <li><a href="#urgence" data-go="urgence"><b>Urgence fuite</b><small>Une infiltration ? Appelez pour faire protéger votre toit.</small></a></li>
+        <li><a href="#estimation" data-go="estimation"><b>Estimation et rendez-vous</b><small>Estimez votre budget en une minute et choisissez votre créneau.</small></a></li>
+        <li><a href="#avis" data-go="avis"><b>Avis</b><small>Leurs mots après les travaux.</small></a></li>
+      </ol>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= NOTRE HISTOIRE ======================= -->
+<div class="page solo" data-page="histoire" hidden>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-top"><span>Notre histoire</span></div>
+      <div class="hist-in">
+        <div class="hist-tx">
+          <h1 class="h2">Du premier appel à la dernière ardoise</h1>
+          <!-- Texte de démonstration : à remplacer par l'histoire réelle de l'entreprise -->
+          <p>Chez ÉLÉVATION, le couvreur qui vous répond au téléphone vient aussi voir votre toit. Notre équipe familiale prend les mesures, prépare le devis et réalise les travaux.</p>
+          <p>Nous travaillons l’ardoise, la tuile et le zinc en Île-de-France, sur les maisons neuves comme sur les toits anciens. Une partie de notre travail disparaît sous la couverture. Nous vous la montrons ici.</p>
+        </div>
+        <figure class="ph hist-ph"><img src="assets/ph/histoire-artisan.png" alt="Le couvreur devant sa camionnette, une caisse d’ardoises à l’arrière" loading="lazy" width="1448" height="1086"></figure>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= PRESTATIONS ======================= -->
+<div class="page solo" data-page="prestations" hidden>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-top"><span>Prestations</span></div>
+      <div class="sec-head"><h1 class="h2">Nos interventions</h1><p>Retrouvez, pour chaque intervention, les travaux prévus et les signes à surveiller.</p></div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= UNE PRESTATION ======================= -->
+<div class="page solo" data-page="prestation" hidden>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-top"><a class="back" href="#prestations" data-go="prestations"><i data-icon="arrow-left"></i>Toutes les prestations</a></div>
+      <div class="pd" id="pd"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= RÉALISATIONS ======================= -->
+<div class="page solo" data-page="realisations" hidden>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-top"><span>Nos réalisations</span></div>
+      <div class="sec-head"><h1 class="h2">Nos chantiers, avant et après</h1><p>Choisissez un chantier, puis faites glisser le curseur pour comparer le toit avant et après les travaux.</p></div>
+      <ol class="real-list" id="realList" aria-label="Choisir un chantier"></ol>
+      <div class="real">
+        <div>
+          <div class="ba" id="ba">
+            <img class="ba-after" id="baAfter" src="assets/ph/real-1-apres.jpg" alt="Le toit après les travaux" width="1600" height="1000">
+            <div class="ba-clip" id="baClip"><img id="baBefore" src="assets/ph/real-1-avant.jpg" alt="Le toit avant les travaux" width="1600" height="1000"></div>
+            <span class="ba-tag l">Avant</span><span class="ba-tag r">Après</span>
+            <div class="ba-bar" id="baBar" aria-hidden="true"><i></i></div>
+            <input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après">
+          </div>
+          <div class="ba-txt"><div><b>Avant</b><p id="baTxtA"></p></div><div><b>Après</b><p id="baTxtB"></p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= URGENCE ======================= -->
+<div class="page solo" data-page="urgence" hidden>
+  <section class="urg2">
+    <div class="wrap urg2-hero">
+      <div class="urg2-l">
+        <p class="urg2-k">Urgence toiture · Île-de-France</p>
+        <h1>Votre toiture fuit ?</h1>
+        <p class="urg2-t">Dites-nous où l’eau apparaît et depuis quand. Un couvreur vous indique quand il peut passer. Si la toiture doit être bâchée, nous protégeons d’abord la zone exposée.</p>
+        <p class="urg2-devis">Le devis se fait par téléphone, gratuitement : vous connaissez le prix avant notre venue.</p>
+        <a class="btn urg2-call" href="tel:+33184000000"><i data-icon="phone"></i><span>Appeler le 01 84 00 00 00</span></a>
+        <p class="urg2-s">Devis gratuit par téléphone · 7 jours sur 7 · Intervention sous 48 h</p>
+        <p class="urg2-demo">Site de démonstration</p>
+      </div>
+      <figure class="urg2-ph"><img src="assets/ph/urgence-bachage.png" alt="Un couvreur attaché par un harnais pose une bâche maintenue par des lattes sur un toit en tuiles" width="1448" height="1086" loading="lazy"></figure>
+    </div>
+    <div class="wrap urg2-after">
+      <h2>Que se passe-t-il après votre appel ?</h2>
+      <div class="urg2-grid">
+        <ol class="urg2-steps">
+          <li><b>Au téléphone.</b> Donnez-nous votre commune et décrivez ce que vous voyez : une auréole qui s’étend, de l’eau près d’une fenêtre de toit ou des tuiles déplacées après le vent. Le couvreur vous donne le devis pendant l’appel.</li>
+          <li><b>Sur place.</b> Le couvreur cherche le point d’entrée de l’eau et protège la partie du toit qui en a besoin.</li>
+          <li><b>Pour la réparation.</b> Il vous montre ses photos, vous explique ce qui doit être repris et vous remet un devis.</li>
+        </ol>
+        <aside class="urg2-safe">
+          <h3>En attendant le couvreur</h3>
+          <ol class="gestes">
+            <li><span>1</span>Mettez un récipient sous la fuite et protégez vos meubles.</li>
+            <li><span>2</span>Coupez le courant de la pièce si l'eau approche d'une prise ou d'un luminaire.</li>
+            <li><span>3</span>Ne montez pas sur le toit. Appelez-nous.</li>
+          </ol>
+        </aside>
+      </div>
+      <a class="btn urg2-call" href="tel:+33184000000"><i data-icon="phone"></i><span>Appeler le 01 84 00 00 00</span></a>
+      <p class="urg2-s">Devis gratuit par téléphone · 7 jours sur 7 · Intervention sous 48 h</p>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= ESTIMATION ======================= -->
+<div class="page solo" data-page="estimation" hidden>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-top"><span>Estimation et rendez-vous</span></div>
+      <div class="est">
+        <div class="est-l">
+          <h1 class="h2">Quel budget prévoir ?</h1>
+          <p>Quatre questions pour estimer vos travaux. Une fois la fourchette affichée, vous pouvez choisir le créneau de votre visite gratuite.</p>
+          <p class="note">Un couvreur vérifie votre estimation avant de vous la confirmer.</p>
+        </div>
+        <form class="est-f" id="estForm">
+          <fieldset><legend><span>1</span>Votre couverture</legend>
+            <div class="seg" data-name="type"><button type="button" class="on" data-v="ardoise">Ardoise</button><button type="button" data-v="tuile">Tuile</button><button type="button" data-v="zinc">Zinc</button></div>
+          </fieldset>
+          <fieldset><legend><span>2</span>Surface de toiture <output id="surfOut">120 m²</output></legend>
+            <input type="range" id="surf" min="40" max="300" step="5" value="120" aria-label="Surface de toiture en mètres carrés">
+          </fieldset>
+          <fieldset><legend><span>3</span>Votre besoin</legend>
+            <div class="seg" data-name="need"><button type="button" data-v="entretien">Entretien</button><button type="button" class="on" data-v="reparation">Réparation</button><button type="button" data-v="refection">Réfection complète</button></div>
+          </fieldset>
+          <fieldset><legend><span>4</span>Options</legend>
+            <div class="seg multi" data-name="opts"><button type="button" data-v="isolation">Isolation</button><button type="button" data-v="velux">Fenêtre de toit</button><button type="button" data-v="gouttieres">Gouttières</button></div>
+          </fieldset>
+          <div class="budgets" id="budgets">
+            <div class="bud"><em>Essentiel</em><b>…</b><span>Réparation de la partie endommagée.</span></div>
+            <div class="bud"><em>Intermédiaire</em><b>…</b><span>Ardoises remplacées, raccords en zinc refaits.</span></div>
+            <div class="bud"><em>Complet</em><b>…</b><span>Réparation et vérification de tout le versant.</span></div>
+          </div>
+          <!-- Grille de démonstration : à caler sur les devis réels de l'entreprise -->
+          <p class="note">Prix indicatifs TTC, pose comprise. Après la visite, vous recevez un devis détaillé.</p>
+          <div class="agenda" id="agenda">
+            <div class="ag-head"><b>Choisir ma visite gratuite</b><span>Visite sur place · 45 minutes</span></div>
+            <div class="ag-grid" id="agGrid"></div>
+            <div class="ag-who" id="agWho" hidden>
+              <p>Vous avez choisi <b id="agPick"></b>. Indiquez votre nom et votre téléphone pour la confirmation.</p>
+              <div class="ag-f"><label>Votre nom<input type="text" id="agName" autocomplete="name" maxlength="60"></label><label>Votre téléphone<input type="tel" id="agTel" autocomplete="tel" inputmode="tel" maxlength="20"></label><button type="button" class="btn" id="agOk"><span>Réserver ce créneau</span></button></div>
+              <p class="ag-err" id="agErr" role="alert"></p>
+            </div>
+            <div class="ag-done" id="agDone" hidden><i data-icon="check"></i><div><b>Créneau choisi</b><span id="agTxt"></span><small>Site de démonstration : rien n'est envoyé ni enregistré.</small></div></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= AVIS ======================= -->
+<div class="page solo" data-page="avis" hidden>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-top"><span>Avis</span></div>
+      <div class="sec-head"><h1 class="h2">Après le chantier</h1><p>Ces témoignages sont des exemples présentés pour le site de démonstration.</p></div>
+      <div class="reviews">
+        <figure><blockquote>Ils ont refait notre toit en ardoise en trois semaines, comme prévu. Le soir, tout était rangé. Et maintenant, on a chaud à l’étage.</blockquote><figcaption><b>M. B.</b>Suresnes, réfection ardoise et isolation<small>Exemple d'avis</small></figcaption></figure>
+        <figure><blockquote>On a vu l’eau couler près de la cheminée dimanche. Lundi, la bâche était posée. Mardi, la fuite était réparée.</blockquote><figcaption><b>Famille L.</b>Rueil-Malmaison, urgence fuite<small>Exemple d'avis</small></figcaption></figure>
+        <figure><blockquote>On a fait isoler le toit par l’extérieur et poser deux fenêtres. On se sent bien mieux dans la maison. J’aime beaucoup les finitions en zinc.</blockquote><figcaption><b>C. D.</b>Saint-Cloud, isolation<small>Exemple d'avis</small></figcaption></figure>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= CONTACT ======================= -->
+<div class="page solo" data-page="contact" hidden>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-top"><span>Contact</span></div>
+      <div class="sec-head"><h1 class="h2">Nous joindre</h1><p>Un projet ou une question sur votre toit ? Appelez-nous ou écrivez-nous. Réponse sous 48 h.</p></div>
+      <div class="contact">
+        <a class="c-big" href="tel:+33184000000"><small>Téléphone</small>01 84 00 00 00</a>
+        <a class="c-big" href="mailto:contact@elevation-couverture.fr"><small>E-mail</small>contact@elevation-couverture.fr</a>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="foot" id="foot">
+  <div class="wrap">
+    <div class="foot-cta">
+      <h2>Parlons de votre toiture.</h2>
+      <div class="foot-act"><a class="btn" href="#estimation" data-go="estimation"><span>Estimer mes travaux</span></a><a class="btn ghost" href="tel:+33184000000"><i data-icon="phone"></i><span>01 84 00 00 00</span></a></div>
+    </div>
+    <div class="foot-in">
+      <div><b>Zone d'intervention</b><p>Île-de-France</p></div>
+      <div><b>Contact</b><p><a href="tel:+33184000000">01 84 00 00 00</a><br><a href="mailto:contact@elevation-couverture.fr">contact@elevation-couverture.fr</a></p></div>
+      <div><b>Horaires</b><p>Du lundi au samedi,<br><span class="nw">7&nbsp;h&nbsp;–&nbsp;19&nbsp;h</span><br>Urgences fuite 7&nbsp;jours sur&nbsp;7</p></div>
+      <div><b>Garanties</b><p>Assurance décennale<br>Qualibat RGE (exemple)</p></div>
+    </div>
+    <div class="foot-b"><span>© 2026 ÉLÉVATION · Site de démonstration.</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a href="tel:+33184000000"><i data-icon="phone"></i>Appeler</a><a class="main" href="#estimation" data-go="estimation">Estimation</a></div>
+
+<div class="loader" id="loader"><img src="assets/villa_small.jpg" alt=""><div class="bar"><i id="bar"></i></div></div>
+<noscript><p style="position:fixed;inset:auto 0 0 0;z-index:99;margin:0;padding:16px 20px;background:#f4f1ec;color:#0b0c0e;font:16px/1.4 system-ui,sans-serif">Ce site a besoin de JavaScript pour s'afficher. Vous pouvez nous joindre au 01 84 00 00 00.</p></noscript>
+<script src="assets/js/gsap-3.13.0.min.js"></script>
+<script src="app-v99.js"></script>
+</body>
+</html>
