@@ -870,7 +870,7 @@ body::after{background:none}
 .top.solid.on-cine .brand{text-shadow:0 1px 18px rgba(0,0,0,.45)}
 .top.solid.on-cine .tel,.top.solid.on-cine .menu-btn{background:rgba(11,12,14,.35);color:var(--ink)}
 
-/* ===== 12 déc. : points forts, version A choisie par Dalil : un grand mot à la fois + barre en 5 segments
+/* ===== 12 déc. : points forts, version A : un grand mot à la fois + barre en 5 segments
    (avance avec le toit qui s'ouvre, puis tout seul toutes les 3 s ; on touche un segment pour choisir) ===== */
 .side [data-v="b"] h2{font-size:clamp(24px,min(2.2vw,4.2vh),32px);line-height:1.08;max-width:18em;margin-bottom:clamp(14px,2.6vh,26px)}
 .pf{pointer-events:auto}
