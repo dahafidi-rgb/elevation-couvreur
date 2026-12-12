@@ -899,3 +899,30 @@ body::after{background:none}
 .side:not(.wide) .pf-s{padding:12px 0 2px}
 .side:not(.wide) .pf-s i{height:5px}
 .side:not(.wide) .pf-s span{font-size:12px;margin-top:6px}
+
+/* ===== 12 déc. (soir) : les 5 points d'un coup ; grands mots à gauche, ligne au milieu (un trait + un point par ligne),
+   chaque ligne apparaît pendant que le toit s'ouvre puis reste fixe ===== */
+.side.wide:has(.pf2){width:min(620px,calc(100vw - var(--cx,55%) - 40px))}
+.side [data-v="b"] .pf2{list-style:none;margin:clamp(14px,2.6vh,26px) 0 0;padding:0;border:0;display:block}
+.side [data-v="b"] .pf2 li{display:grid;grid-template-columns:minmax(0,13.5rem) 2px minmax(0,1fr);column-gap:26px;align-items:center;padding:clamp(5px,1vh,9px) 0;border:0;position:relative;font:inherit}
+.side [data-v="b"] .pf2 li::before{content:"";grid-column:2;grid-row:1;align-self:stretch;margin:calc(-1 * clamp(5px,1vh,9px)) 0;width:2px;background:rgba(244,241,236,.38);position:static;height:auto}
+.side [data-v="b"] .pf2 li:first-child::before{margin-top:0;background:linear-gradient(to bottom,transparent,rgba(244,241,236,.38) 30%)}
+.side [data-v="b"] .pf2 li:last-child::before{margin-bottom:0;background:linear-gradient(to top,transparent,rgba(244,241,236,.38) 30%)}
+.side [data-v="b"] .pf2 li::after{content:"";position:absolute;left:calc(min(13.5rem,100%) + 26px + 1px);top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#F4F1EC;box-shadow:0 0 0 4px rgba(11,12,14,.35)}
+.side [data-v="b"] .pf2 .w{grid-column:1;grid-row:1;text-align:right;white-space:nowrap;font-family:var(--disp);font-weight:600;font-size:clamp(36px,min(4vw,7.2vh),60px);letter-spacing:-.045em;line-height:.95;color:#F4F1EC}
+.side [data-v="b"] .pf2 .t{grid-column:3;grid-row:1}
+.side [data-v="b"] .pf2 b{display:block;font-family:var(--disp);font-weight:600;font-size:clamp(16px,min(1.35vw,2.6vh),20px);letter-spacing:-.012em;line-height:1.15}
+.side [data-v="b"] .pf2 span{display:block;margin-top:3px;font-family:var(--body);font-size:clamp(13.5px,min(1.05vw,2.1vh),15.5px);line-height:1.35;color:rgba(244,241,236,.84)}
+.side:not(.wide) [data-v="b"] .pf2{margin-top:10px}
+.side:not(.wide) [data-v="b"] .pf2 li{grid-template-columns:7.2rem 2px minmax(0,1fr);column-gap:14px;padding:4px 0}
+.side:not(.wide) [data-v="b"] .pf2 li::before{margin:-4px 0}
+.side:not(.wide) [data-v="b"] .pf2 li::after{left:calc(7.2rem + 14px + 1px);width:7px;height:7px;margin:-3.5px 0 0 -3.5px}
+.side:not(.wide) [data-v="b"] .pf2 .w{font-size:clamp(26px,8vw,32px)}
+.side:not(.wide) [data-v="b"] .pf2 b{font-size:clamp(14px,3.9vw,15.5px);line-height:1.2}
+.side:not(.wide) [data-v="b"] .pf2 span{display:none}
+@media (max-width:1180px){
+.side.wide [data-v="b"] .pf2 li{grid-template-columns:minmax(0,8.4rem) 2px minmax(0,1fr);column-gap:16px}
+.side.wide [data-v="b"] .pf2 li::after{left:calc(min(8.4rem,100%) + 16px + 1px)}
+.side.wide [data-v="b"] .pf2 .w{font-size:clamp(28px,3.4vw,38px)}
+.side.wide [data-v="b"] .pf2 span{display:none}
+}
