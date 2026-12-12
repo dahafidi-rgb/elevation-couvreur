@@ -132,6 +132,7 @@
 
   /* ---------- rendu ---------- */
   function drawVilla() { ctx.save(); ctx.transform(1 / PH.s, 0, 0, 1 / PH.s, -PH.tx / PH.s, -PH.ty / PH.s); ctx.drawImage(villa, 0, 0); ctx.restore(); }
+  let blurC = null, maskC = null;
   function render(u, k, camO) {
     const T0 = performance.now();
     const cam = camO || cameraAt(u, play / LAST), s = W * dpr / cam.w;
@@ -150,10 +151,22 @@
     }
     // voiles de lecture : en haut pour le logo, en bas ou à droite sous les textes
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (cam.y < 0) {   // haut de la photo fondu dans le fond sombre, sans bord net
-      const e = (-PH.ty / PH.s - cam.y) * s / dpr, g = ctx.createLinearGradient(0, 0, 0, e + 70);
-      g.addColorStop(0, 'rgba(11,12,14,1)'); g.addColorStop(Math.max(0, e / (e + 70)), 'rgba(11,12,14,.85)'); g.addColorStop(1, 'rgba(11,12,14,0)');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, e + 70);
+    if (cam.y < 0) {   // 12 déc. : JAMAIS de bande noire sous le logo : le haut de la photo est prolongé (rangée du haut étirée et floutée) au lieu d'un fond noir
+      const eD = Math.ceil((-PH.ty / PH.s - cam.y) * s) + Math.round(4 * dpr), cw = canvas.width;
+      if (eD > 2 && eD < canvas.height - 12) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        // reflet du haut de la photo, réduit puis agrandi (flou doux sans bord sombre)
+        const sw = Math.max(8, Math.round(cw / 24)), sh = Math.max(4, Math.round(eD / 24));
+        const tmp = blurC || (blurC = document.createElement('canvas')); tmp.width = sw; tmp.height = sh; const t = tmp.getContext('2d');
+        t.imageSmoothingQuality = 'high'; t.translate(0, sh); t.scale(1, -1); t.drawImage(canvas, 0, eD + 6 * dpr, cw, eD, 0, 0, sw, sh);
+        // raccord fondu sur 28 px (masque en dégradé) : aucune ligne nette entre le reflet et la photo
+        const F = Math.round(56 * dpr), m = maskC || (maskC = document.createElement('canvas')); m.width = cw; m.height = eD + F;
+        const mc = m.getContext('2d'); mc.imageSmoothingQuality = 'high'; mc.drawImage(tmp, 0, 0, sw, sh, 0, 0, cw, eD + F);
+        const g = mc.createLinearGradient(0, eD, 0, eD + F); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        mc.globalCompositeOperation = 'destination-in'; mc.fillStyle = g; mc.fillRect(0, 0, cw, eD + F);
+        ctx.drawImage(m, 0, 0);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     const tall = stage.classList.contains('tall');
     { const g = ctx.createLinearGradient(0, 0, 0, 150); g.addColorStop(0, 'rgba(11,12,14,.5)'); g.addColorStop(1, 'rgba(11,12,14,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 150); }
@@ -162,7 +175,7 @@
       if (tall && veil > heroV && tallTop) {     // téléphone, toit ouvert : le toit reste clair, le fond s'assombrit seulement sous lui, là où est la liste
         const y0 = Math.max(0, tallTop - 120), y1 = tallTop + 70, g = ctx.createLinearGradient(0, y0, 0, y1), A = veil * 0.9;
         [[0, 0], [0.25, 0.1], [0.5, 0.42], [0.75, 0.8], [1, 1]].forEach(([t, k]) => g.addColorStop(t, `rgba(11,12,14,${(A * k).toFixed(3)})`));
-        ctx.fillStyle = g; ctx.fillRect(0, y0, W, y1 - y0 + 1); ctx.fillStyle = `rgba(11,12,14,${A.toFixed(3)})`; ctx.fillRect(0, y1, W, H - y1);
+        ctx.fillStyle = g; ctx.fillRect(0, y0, W, y1 - y0); ctx.fillStyle = `rgba(11,12,14,${A.toFixed(3)})`; ctx.fillRect(0, y1, W, H - y1);
       } else { const y0 = H * 0.3; const g = ctx.createLinearGradient(0, y0, 0, H); g.addColorStop(0, 'rgba(11,12,14,0)'); g.addColorStop(0.45, `rgba(11,12,14,${(bottom * 0.86).toFixed(3)})`); g.addColorStop(1, `rgba(11,12,14,${bottom.toFixed(3)})`); ctx.fillStyle = g; ctx.fillRect(0, y0, W, H - y0); }
     }
     if (right > 0.004) { const x0 = Math.min(W * 0.44, layLeft - 160); const g = ctx.createLinearGradient(x0, 0, layLeft - 20, 0); g.addColorStop(0, 'rgba(11,12,14,0)'); g.addColorStop(1, `rgba(11,12,14,${right.toFixed(3)})`); ctx.fillStyle = g; ctx.fillRect(x0, 0, W - x0, H); }
