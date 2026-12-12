@@ -440,6 +440,7 @@
     // 12 déc. : plus de phrase pendant la fermeture du toit
     const lis = items.slice(0, 7), lns = [...svg.querySelectorAll('.ln')], pts = [...svg.querySelectorAll('.pt')];
     gsap.set(sideEls, { autoAlpha: 0, y: 14 });
+    const closeWords = [...document.querySelectorAll('#ovClose span')]; gsap.set(closeWords, { autoAlpha: 0, y: 18 }); gsap.set('#ovClose', { autoAlpha: 1 });
     gsap.set(nextEls, { autoAlpha: 0, y: 26 }); gsap.set(ovNext, { autoAlpha: 1 });
     if (ovPick) gsap.set(ovPick, { autoAlpha: 0, y: 0 });
     // le trait au-dessus des chiffres restait visible en travers de la maison : il apparaît maintenant avec les chiffres
@@ -464,6 +465,9 @@
       .to(sideEls, { autoAlpha: 0, duration: 0.2, stagger: 0.01 }, 'ouvert+=0.05')
       .to(S, { hi: 0, duration: 0.15 }, '<')
       .to(S, { frame: 0, duration: 2.4, ease: 'sine.inOut', snap: { frame: 1 } }, 'ouvert+=0.3')
+      // la descente : une phrase s'écrit pendant que le toit se referme, puis s'efface avant la plongée
+      .to(closeWords, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.6, ease: 'power2.out' }, 'ouvert+=0.45')
+      .to(closeWords, { autoAlpha: 0, y: -14, duration: 0.35, stagger: 0.04 }, 'ouvert+=2.55')
       // toit refermé et immobile : on repasse en fondu sur la vraie photo, juste avant la plongée
       .to(S, { veil: 0, duration: 1.4 }, 'ouvert+=0.8')
       // toit refermé : l'écran « Qu’avez-vous remarqué ? » apparaît sur la photo du toit fermé
