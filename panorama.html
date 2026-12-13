@@ -1055,6 +1055,21 @@ body::after{background:none}
 #pano .footline i{height:100%;display:block;background:#ead0b2;transform-origin:left}
 @media(max-width:750px){#pano .rail{height:59svh}#pano a,#pano a:nth-child(even){width:72vw}#pano h2{max-width:9ch;font-size:9vw}#pano .legend{font-size:26px}#pano{height:430svh}}
 @media(prefers-reduced-motion:reduce){#pano{height:auto}#pano .pin{height:auto;position:relative}#pano .rail{width:100%;height:auto;flex-wrap:wrap}#pano .rail a{width:100%;height:50svh}#pano .hd div,#pano .footline{display:none}}
+html:has(.imprint){overflow-anchor:none}
+html.steps .imprint #cine{height:200svh;background:transparent;pointer-events:none}
+.imprint #stage{pointer-events:auto}
+.imprint .home-urg{margin-top:-100svh}
+#type48{position:absolute;inset:0;width:100%;height:100%;z-index:12;pointer-events:none}
+#type48 text{font:600 200px 'Bricolage Grotesque',sans-serif;letter-spacing:-10px;white-space:pre}
+.imprint .home-urg .target48{white-space:nowrap}
+.imprint .home-urg .urg-in{align-items:end}
+.imprint .home-urg .target48{color:var(--cerise);font-weight:600}
+.imprint #stage.inkMoving #ovNext .ka-it.on .ka-big{visibility:hidden}
+.imprint #stage.inkMoving #ovNext .wrap>h2,.imprint #stage.inkMoving #ovNext .wrap>p,.imprint #stage.inkMoving #ka{filter:opacity(var(--leave48))}
+.imprint #stage.inkMoving #ovNext .wrap{translate:0 var(--drift48)}
+.imprint #stage.inkMoving #ovNext{pointer-events:none}
+.imprint #stage.inkMoving .ka-seg{pointer-events:none}
+.imprint #stage.inkMoving #c{transform:scale(var(--lens48));transform-origin:50% 52%}
 </style>
 </head>
 <body class="locked" data-page="accueil">
@@ -1184,7 +1199,7 @@ body::after{background:none}
       <div class="urg-tel">
         <span>Appeler un couvreur</span>
         <a href="tel:+33184000000">01 84 00 00 00</a>
-        <small>7 jours sur 7, intervention sous 48 h au plus tard</small>
+        <small>7 jours sur 7, intervention sous <span class="target48" style="display:inline;font-size:inherit">48 h</span> au plus tard</small>
       </div>
     </div>
   </section>
@@ -1588,6 +1603,7 @@ slides.forEach((el,i)=>el.addEventListener('focus',()=>{if(!REDUCED&&el.matches(
   const ka = $('ka'), kaIts = ka ? [...ka.querySelectorAll('.ka-it')] : [], kaSegs = ka ? [...ka.querySelectorAll('.ka-s')] : [];
   let kaI = 0;
   function kaShow(k) {
+    requestAnimationFrame(fit48);
     if (!ka) return;
     kaI = Math.max(0, Math.min(kaIts.length - 1, k));
     kaIts.forEach((e, n) => e.classList.toggle('on', n === kaI));
@@ -1902,7 +1918,7 @@ slides.forEach((el,i)=>el.addEventListener('focus',()=>{if(!REDUCED&&el.matches(
     if (kaStep(dir)) return;
     const n = st.stage + dir;
     if (n === LASTSTAGE && dir > 0) kaShow(0);   // on arrive sur les chiffres : toujours le 1er
-    if (n > LASTSTAGE) { setLock(false); window.scrollBy({ top: window.innerHeight * 0.8, behavior: 'smooth' }); return; }   // après les textes : le défilement normal revient, et la page descend tout de suite
+    if (n > LASTSTAGE) { if(run48())return; setLock(false); window.scrollBy({ top: window.innerHeight * 0.8, behavior: 'smooth' }); return; }   // après les textes : le défilement normal revient, et la page descend tout de suite
     if (n < 0) return;
     const t0 = GS.time(), t1 = GS.labels[LABS[n]], dur = SEG[Math.min(st.stage, n)];
     st.anim = true; st.stage = n; gsDir = n === 1 ? 1 : -1;
@@ -1993,6 +2009,7 @@ slides.forEach((el,i)=>el.addEventListener('focus',()=>{if(!REDUCED&&el.matches(
   let gen = 0;
   function stopGS() { if (!GS) return; gen++; cancelAnimationFrame(st.raf); st.anim = false; roofBar(-1); setLock(false); }
   function startGS() {
+    clear48();
     if (!GS) return; gen++; cancelAnimationFrame(st.raf); roofBar(-1);
     st.anim = false; st.stage = 0; gsDir = 1; GS.time(0); wArmed = false; wAcc = 0;
     setLock(true); drawGS();
@@ -2002,6 +2019,7 @@ slides.forEach((el,i)=>el.addEventListener('focus',()=>{if(!REDUCED&&el.matches(
   // 10 déc. : tant que la barre du haut est sur la scène sombre du toit, elle reste sombre ; le gris clair n'arrive qu'avec la suite de la page
   const cineEl = $('cine');
   function topTone() {
+    if(page==="accueil" && dims48){topBar.classList.toggle("on-cine",scrollY<dims48.h*.53);return}
     // version simple : barre transparente tout en haut sur la photo, pleine dès qu'on descend (sinon le logo passe sur le formulaire)
     const onCine = page === 'accueil' && (SIMPLE ? window.scrollY < 40 : cineEl.getBoundingClientRect().bottom > topBar.offsetHeight);
     topBar.classList.toggle('on-cine', onCine);
@@ -2048,7 +2066,7 @@ slides.forEach((el,i)=>el.addEventListener('focus',()=>{if(!REDUCED&&el.matches(
       if (Math.abs(wAcc) >= 90) {
         wArmed = false; const d = Math.sign(wAcc), acc = wAcc; wAcc = 0;
         if (kaStep(d)) return;
-        if (d > 0 && st.stage === LASTSTAGE) { setLock(false); wPass = true; window.scrollBy({ top: acc, behavior: 'instant' }); clearTimeout(wTimer); wTimer = setTimeout(() => { wPass = false; wArmed = true; wAcc = 0; wHist.length = 0; }, 400); return; }   // sortie : le même geste fait déjà descendre la page
+        if (d > 0 && st.stage === LASTSTAGE) { if(run48())return; setLock(false); wPass = true; window.scrollBy({ top: acc, behavior: 'instant' }); clearTimeout(wTimer); wTimer = setTimeout(() => { wPass = false; wArmed = true; wAcc = 0; wHist.length = 0; }, 400); return; }   // sortie : le même geste fait déjà descendre la page
         stepTo(d);
       }
     }, { passive: false });
@@ -2067,7 +2085,7 @@ slides.forEach((el,i)=>el.addEventListener('focus',()=>{if(!REDUCED&&el.matches(
       if (!st.locked) { if (st.stage === LASTSTAGE && tTop && dy < 0) { setLock(true); stepTo(-1); } return; }
       if (st.anim) return;
       if (kaStep(Math.sign(dy))) return;
-      if (dy > 0 && st.stage === LASTSTAGE) { setLock(false); window.scrollBy({ top: dy * 1.5, behavior: 'smooth' }); return; }   // sortie : le même swipe fait descendre la page
+      if (dy > 0 && st.stage === LASTSTAGE) { if(run48())return; setLock(false); window.scrollBy({ top: dy * 1.5, behavior: 'smooth' }); return; }   // sortie : le même swipe fait descendre la page
       stepTo(Math.sign(dy));
     }, { passive: true });
     window.addEventListener('touchcancel', () => { tY = null; });
@@ -2268,6 +2286,7 @@ slides.forEach((el,i)=>el.addEventListener('focus',()=>{if(!REDUCED&&el.matches(
     gen++; cancelAnimationFrame(st.raf); roofBar(-1);
     st.anim = false; st.stage = LASTSTAGE; gsDir = -1; wArmed = true; wAcc = 0;
     GS.time(GS.labels.texte); setLock(false); drawGS();
+    fit48();
     const y = m.y; window.scrollTo({ top: y, behavior: 'instant' });
     requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'instant' }));
     return true;
@@ -2279,7 +2298,7 @@ slides.forEach((el,i)=>el.addEventListener('focus',()=>{if(!REDUCED&&el.matches(
     if (!pages.some(el => el.dataset.page === p)) p = 'accueil';
     if (p === 'prestation' && !SERVICES.some(s => s.slug === arg)) p = 'prestations';
     if (p !== 'prestation') arg = undefined;
-    page = p; document.body.dataset.page = p;
+    clear48();page = p; document.body.dataset.page = p;
     pages.forEach(el => { el.hidden = el.dataset.page !== p; });
     if (p === 'prestation') renderService(arg);
     openMenu(false);
@@ -2534,6 +2553,100 @@ slides.forEach((el,i)=>el.addEventListener('focus',()=>{if(!REDUCED&&el.matches(
     });
     $('estForm').addEventListener('submit', e => e.preventDefault());
   }
+
+  const home48=cineEl.parentElement, panel48=home48.querySelector('.home-urg'), source48=kaIts[3].querySelector('.ka-big');
+  const end48=panel48.querySelector('.target48'), reduce48=matchMedia('(prefers-reduced-motion: reduce)');
+  const frame48=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  frame48.id='type48';frame48.setAttribute('aria-hidden','true');
+  frame48.innerHTML=`<defs>
+    <text id="digits48" x="0" y="0">48 h</text>
+    <mask id="cut48" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="white"/><g><text x="0" y="0" style="font-family:Bricolage Grotesque,sans-serif;font-weight:600;font-size:200px;letter-spacing:-10px;white-space:pre" class="direct48" fill="black">48 h</text></g></mask>
+    <clipPath id="swipe48"><polygon id="slope48"/></clipPath>
+    <clipPath id="remain48"><polygon id="back48"/></clipPath>
+  </defs>
+  <g clip-path="url(#remain48)" id="white48"><text x="0" y="0" style="font-family:Bricolage Grotesque,sans-serif;font-weight:600;font-size:200px;letter-spacing:-10px;white-space:pre" class="direct48" fill="#f5f3ee">48 h</text></g>
+  <g clip-path="url(#swipe48)"><rect width="100%" height="100%" mask="url(#cut48)" fill="#f5f3ee"/>
+    <g id="wine48"><text x="0" y="0" style="font-family:Bricolage Grotesque,sans-serif;font-weight:600;font-size:200px;letter-spacing:-10px;white-space:pre" class="direct48" fill="var(--cerise)">48 h</text></g></g>`;
+  stage.append(frame48);frame48.style.display="none";
+  const number48=$('digits48'), slope48=$('slope48'), back48=$('back48'), wine48=$('wine48');
+  var dims48=null, playing48=0, old48=-1;
+  function fit48(){
+    if(!GS||reduce48.matches||page!=='accueil'||st.stage!==LASTSTAGE||kaI!==3||st.anim){clear48();return}
+    home48.classList.add('imprint');frame48.style.display='block';
+    stage.classList.remove('inkMoving');
+    panel48.style.transform='';panel48.style.translate='';
+    number48.removeAttribute('transform');
+    const ctx48=document.createElement('canvas').getContext('2d');
+    ctx48.font="600 200px 'Bricolage Grotesque'";ctx48.letterSpacing='-10px';
+    const ink=ctx48.measureText('48 h');
+    const box={x:-ink.actualBoundingBoxLeft,y:-ink.actualBoundingBoxAscent,width:ink.actualBoundingBoxRight+ink.actualBoundingBoxLeft,height:ink.actualBoundingBoxDescent+ink.actualBoundingBoxAscent}, w=stage.clientWidth,h=stage.clientHeight;
+    const r=source48.getBoundingClientRect(), ts=getComputedStyle(source48);
+    const dest=end48.getBoundingClientRect(), base=panel48.getBoundingClientRect();
+    const scale=r.height/parseFloat(ts.lineHeight)*parseFloat(ts.fontSize)/200;
+    const center=box.width/2+box.x, mid=box.height/2+box.y;
+    dims48={w,h,center,mid,scale,x:r.left+scale*center,y:r.top+r.height*.56-stage.getBoundingClientRect().top,
+     tx:dest.left+dest.width/2,ty:dest.top-base.top+dest.height/2,small:dest.width/box.width,hero:Math.min(w*.82/box.width,h*.49/box.height)};
+    old48=-1;render48();
+  }
+  function clear48(){
+    if(!dims48)return;
+    cancelAnimationFrame(playing48);playing48=0;dims48=null;
+    home48.classList.remove('imprint');stage.classList.remove('inkMoving');stage.style.visibility='';stage.style.opacity='';
+    frame48.style.display='none';panel48.style.cssText='';panel48.querySelector('.urg-tel').style.opacity='';end48.style.opacity='';
+    topBar.style.opacity='';dock.style.opacity='';
+  }
+  function render48(){
+    if(!dims48)return;
+    if(page!=='accueil'||st.stage!==LASTSTAGE||kaI!==3||st.anim){clear48();return}
+    const {w,h,center,mid,scale,x,y,tx,ty,small,hero}=dims48;
+    const t=Math.max(0,Math.min(1,scrollY/h));
+    if(old48===t)return;old48=t;
+    function ease(a,b){let q=Math.min(1,Math.max(0,(t-a)/(b-a)));return q*q*(3-2*q)}
+    const move=ease(.015,.39), wipe=ease(.32,.68), land=ease(.61,.93), leave=ease(0,.19), show=ease(.82,1);
+    const size=(scale+(hero-scale)*move)*(1-land)+small*land;
+    const cx=(x+(w*.5-x)*move)*(1-land)+tx*land;
+    const cy=(y+(h*.5-y)*move)*(1-land)+ty*land;
+    number48.setAttribute('transform','translate('+cx+' '+cy+') scale('+size+') translate('+(-center)+' '+(-mid)+')');
+    for(const text of frame48.querySelectorAll('.direct48'))text.setAttribute('transform',number48.getAttribute('transform'));
+    const tilt=Math.min(h*.26,w*.16),a=h+tilt+2-(h+tilt+4)*wipe,b=a-tilt;
+    slope48.setAttribute('points','0,'+a+' '+w+','+b+' '+w+','+h+' 0,'+h);
+    back48.setAttribute('points','0,0 '+w+',0 '+w+','+b+' 0,'+a);
+    wine48.style.opacity=ease(.54,.77);
+    stage.classList.toggle('inkMoving',t>0);stage.style.opacity=t===1?0:1;stage.style.visibility=t===1?'hidden':'';
+    frame48.style.display=t>0&&t<1?'block':'none';
+    stage.style.setProperty('--leave48',1-leave);stage.style.setProperty('--drift48',-45*leave+'px');
+    stage.style.setProperty('--lens48',1+.23*ease(.08,.72));
+    panel48.style.visibility=t>.67?'visible':'hidden';
+    panel48.style.transform=t<1?'translateY('+(scrollY-h+16*(1-show))+'px)':'';
+    panel48.style.opacity=show;panel48.querySelector('.urg-tel').style.opacity=ease(.91,1);end48.style.opacity=ease(.965,1);
+    frame48.style.opacity=1-ease(.965,1);
+    topBar.classList.toggle('on-cine',t<.53);
+    topBar.style.opacity=1-ease(.17,.35)+ease(.68,.86);dock.style.opacity=topBar.style.opacity;
+  }
+  function run48(){
+    if(!dims48||playing48||scrollY>0)return false;
+    setLock(false);wPass=false;
+    const begin=performance.now(),height=dims48.h;
+    const tick=now=>{
+      if(!dims48||page!=='accueil'){playing48=0;return}
+      const q=Math.min(1,(now-begin)/2200);
+      window.scrollTo({top:Math.round(height*q),behavior:'instant'});render48();
+      if(q<1)playing48=requestAnimationFrame(tick);else{playing48=0;wAcc=0;wArmed=true}
+    };
+    playing48=requestAnimationFrame(tick);return true;
+  }
+  function stop48(){cancelAnimationFrame(playing48);playing48=0}
+  window.addEventListener('wheel',e=>{
+    if(!playing48||e.ctrlKey||e.metaKey)return;
+    if(e.deltaY< -12){stop48();return}
+    e.stopImmediatePropagation();e.preventDefault()
+  },{capture:true,passive:false});
+  window.addEventListener('touchstart',stop48,{passive:true});
+  window.addEventListener('keydown',stop48,true);
+  window.addEventListener('scroll',render48,{passive:true});
+  window.addEventListener('resize',()=>{stop48();requestAnimationFrame(fit48)});
+  reduce48.addEventListener('change',fit48);
+  document.fonts.ready.then(()=>requestAnimationFrame(fit48));
 
   /* ---------- démarrage ---------- */
   Promise.resolve({"house": "<svg  class=\"lucide lucide-house\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" />  <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" /></svg>", "droplets": "<svg  class=\"lucide lucide-droplets\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05\" />  <path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\" /></svg>", "sun": "<svg  class=\"lucide lucide-sun\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <circle cx=\"12\" cy=\"12\" r=\"4\" />  <path d=\"M12 2v2\" />  <path d=\"M12 20v2\" />  <path d=\"m4.93 4.93 1.41 1.41\" />  <path d=\"m17.66 17.66 1.41 1.41\" />  <path d=\"M2 12h2\" />  <path d=\"M20 12h2\" />  <path d=\"m6.34 17.66-1.41 1.41\" />  <path d=\"m19.07 4.93-1.41 1.41\" /></svg>", "layers": "<svg  class=\"lucide lucide-layers\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" />  <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" />  <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" /></svg>", "ruler": "<svg  class=\"lucide lucide-ruler\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" />  <path d=\"m14.5 12.5 2-2\" />  <path d=\"m11.5 9.5 2-2\" />  <path d=\"m8.5 6.5 2-2\" />  <path d=\"m17.5 15.5 2-2\" /></svg>", "cloud-rain": "<svg  class=\"lucide lucide-cloud-rain\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\" />  <path d=\"M16 14v6\" />  <path d=\"M8 14v6\" />  <path d=\"M12 16v6\" /></svg>", "brush": "<svg  class=\"lucide lucide-brush\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"m11 10 3 3\" />  <path d=\"M6.5 21A3.5 3.5 0 1 0 3 17.5a2.62 2.62 0 0 1-.708 1.792A1 1 0 0 0 3 21z\" />  <path d=\"M9.969 17.031 21.378 5.624a1 1 0 0 0-3.002-3.002L6.967 14.031\" /></svg>", "mountain": "<svg  class=\"lucide lucide-mountain\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"m8 3 4 8 5-5 5 15H2z\" /></svg>", "triangle": "<svg  class=\"lucide lucide-triangle\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z\" /></svg>", "construction": "<svg  class=\"lucide lucide-construction\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <rect x=\"2\" y=\"6\" width=\"20\" height=\"8\" rx=\"1\" />  <path d=\"M17 14v7\" />  <path d=\"M7 14v7\" />  <path d=\"M17 3v3\" />  <path d=\"M7 3v3\" />  <path d=\"M10 14 2.3 6.3\" />  <path d=\"m14 6 7.7 7.7\" />  <path d=\"m8 6 8 8\" /></svg>", "phone": "<svg  class=\"lucide lucide-phone\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\" /></svg>", "menu": "<svg  class=\"lucide lucide-menu\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M4 5h16\" />  <path d=\"M4 12h16\" />  <path d=\"M4 19h16\" /></svg>", "x": "<svg  class=\"lucide lucide-x\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M18 6 6 18\" />  <path d=\"m6 6 12 12\" /></svg>", "arrow-up-right": "<svg  class=\"lucide lucide-arrow-up-right\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M7 7h10v10\" />  <path d=\"M7 17 17 7\" /></svg>", "check": "<svg  class=\"lucide lucide-check\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M20 6 9 17l-5-5\" /></svg>", "calendar": "<svg  class=\"lucide lucide-calendar\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M8 2v3\" />  <path d=\"M16 2v3\" />  <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />  <path d=\"M3 9h18\" /></svg>", "shield-check": "<svg  class=\"lucide lucide-shield-check\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />  <path d=\"m9 12 2 2 4-4\" /></svg>", "clock": "<svg  class=\"lucide lucide-clock\"  xmlns=\"http://www.w3.org/2000/svg\"  width=\"24\"  height=\"24\"  viewBox=\"0 0 24 24\"  fill=\"none\"  stroke=\"currentColor\"  stroke-width=\"2\"  stroke-linecap=\"round\"  stroke-linejoin=\"round\">  <circle cx=\"12\" cy=\"12\" r=\"10\" />  <path d=\"M12 6v6l4 2\" /></svg>", "arrow-left": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/></svg>"}).then(ic => { ICONS = ic; buildTiles(); placeIcons(); buildEstimation(); buildReal(); return loadImg('assets/villa.jpg'); })
