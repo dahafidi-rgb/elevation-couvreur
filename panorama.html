@@ -1070,6 +1070,49 @@ html.steps .imprint #cine{height:200svh;background:transparent;pointer-events:no
 .imprint #stage.inkMoving #ovNext{pointer-events:none}
 .imprint #stage.inkMoving .ka-seg{pointer-events:none}
 .imprint #stage.inkMoving #c{transform:scale(var(--lens48));transform-origin:50% 52%}
+#ovHero{background:linear-gradient(24deg,#0b0c10a6,transparent 58%);padding-bottom:clamp(65px,10svh,118px)}
+#ovHero h1{font-size:clamp(44px,min(6.7vw,10.7svh),122px);line-height:.98;font-weight:530;letter-spacing:-.043em;text-shadow:0 2px 24px #0003}
+#ovHero .lead{font-weight:420;font-size:clamp(16px,1.36vw,22px);margin-top:clamp(13px,2.4svh,26px);max-width:49ch;line-height:1.45;color:#fffaf2}
+#ovHero .hero-act{margin-top:clamp(18px,3.8svh,36px);gap:clamp(20px,2.6vw,48px)}
+#ovHero .btn{display:flex;gap:26px;align-items:center;justify-content:space-between;font-size:16px;height:54px;padding:0 22px;background:#88233b;position:relative;isolation:isolate;overflow:hidden}
+#ovHero .btn:before{content:'';position:absolute;inset:0;background:#6c132d;transform:translateX(-102%);transition:transform .45s var(--ease);z-index:-1}
+#ovHero .btn:hover:before{transform:none}
+#ovHero .btn svg{width:21px;height:21px;transition:transform .35s var(--ease)}
+#ovHero .btn:hover svg{transform:translate(3px,-3px)}
+#ovHero .hero-rate{display:grid;grid-template-columns:auto auto;gap:4px 10px;justify-items:start;background:none;border:0;box-shadow:none;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none;line-height:1}
+#ovHero .hero-rate .g-logo{display:none}
+#ovHero .hero-rate b{font-size:15px;font-weight:550}
+#ovHero .hero-rate .stars{font-size:15px;letter-spacing:.13em;color:#f1d5a5}
+#ovHero .hero-rate .hr-t{grid-column:1/-1;font-size:13px;font-weight:400}
+#ovHero .hero-rate small{display:inline;font-size:11px;color:#fff9edcc;margin-left:4px}
+#top.firstLook{background:linear-gradient(#0b101555,transparent);color:#fff}
+#top.firstLook:after{content:'';height:1px;position:absolute;bottom:0;left:var(--pad);right:var(--pad);background:#fff4}
+#top.firstLook .top-r{gap:clamp(18px,2.6vw,42px)}
+#top.firstLook .tel,#top.firstLook .menu-btn,#top.firstLook .top-urg{background:transparent;padding:0;border:none;text-decoration:none;text-shadow:0 1px 9px #0007}
+#top.firstLook .top-urg:before{content:'';width:7px;height:7px;background:#ff796a;border-radius:50%;margin-right:9px}
+#top.firstLook .top-cta{display:none}
+#top.firstLook .brand{font-weight:600;letter-spacing:.15em}
+#top.firstLook .menu-btn{gap:10px}
+#top.firstLook .top-r>*:hover{opacity:.79}
+#ovHero .hint{display:none}
+#revealRoof{position:absolute;bottom:clamp(65px,10svh,118px);right:var(--pad);display:flex;align-items:center;gap:15px;color:#fff;cursor:pointer;font:500 14px var(--body);pointer-events:auto;text-shadow:0 1px 9px #0006}
+#revealRoof svg{width:52px;height:52px}
+#revealRoof .stroke{stroke-dasharray:151;stroke-dashoffset:151;animation:sweep 3.8s ease-in-out infinite;transform:rotate(-90deg);transform-origin:center}
+#revealRoof path{animation:pulseArrow 2s ease-in-out infinite}
+@keyframes sweep{0%{stroke-dashoffset:151}65%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-151}}
+@keyframes pulseArrow{50%{transform:translateY(3px)}}
+@media(max-width:900px){#top.firstLook .top-r{gap:13px}#top.firstLook .tel,#top.firstLook .menu-btn{width:36px}#revealRoof{font-size:0;gap:0}#ovHero h1{font-size:min(9vw,10svh)}}
+@media(max-width:600px){#ovHero{padding-bottom:max(78px,11svh)}#ovHero h1{font-size:min(10.3vw,8svh)}#ovHero .lead{font-size:15px;max-width:34ch}#ovHero .hero-act{align-items:flex-start;flex-direction:column;gap:18px}#ovHero .btn{height:48px;font-size:15px;padding:0 18px}#top.firstLook .brand{font-size:16px;letter-spacing:.1em}#top.firstLook .top-r{gap:6px}#top.firstLook .top-urg{font-size:13px}#top.firstLook .top-urg:before{display:none}#revealRoof{bottom:max(78px,11svh)}#revealRoof svg{width:44px;height:44px}}
+@media(max-width:360px){#top.firstLook .brand{font-size:14px}#top.firstLook .top-r{gap:3px}#top.firstLook .tel,#top.firstLook .menu-btn{width:30px}}
+@media(max-height:520px){#ovHero h1{font-size:9svh}#ovHero .lead{margin-top:7px;font-size:14px}#ovHero .hero-act{margin-top:12px;flex-direction:row}#ovHero .btn{height:42px}#ovHero{padding-bottom:51px}#revealRoof{bottom:51px}}
+@media(prefers-reduced-motion:reduce){#revealRoof path,#revealRoof .stroke{animation:none}}
+@media(min-width:740px) and (max-width:900px){
+#top.firstLook .tel{width:auto}#top.firstLook .tel span{display:inline}
+#top.firstLook .menu-btn{width:auto}#revealRoof{font-size:14px;gap:10px}
+}
+@media(min-width:601px) and (max-width:739px){#top.firstLook .menu-btn{width:auto}}
+@media(max-width:600px){#revealRoof{font-size:12px;flex-direction:column-reverse;gap:4px}}
+#revealRoof:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 </style>
 </head>
 <body class="locked" data-page="accueil">
@@ -1077,10 +1120,10 @@ html.steps .imprint #cine{height:200svh;background:transparent;pointer-events:no
 <header class="top" id="top">
   <a class="brand" href="#accueil" data-go="accueil">ÉLÉVATION</a>
   <div class="top-r">
-    <a class="tel" href="tel:+33184000000"><i data-icon="phone"></i><span>01 84 00 00 00</span></a>
+    <a class="tel" aria-label="Appeler le 01 84 00 00 00" href="tel:+33184000000"><i data-icon="phone"></i><span>01 84 00 00 00</span></a>
     <a class="top-urg" href="#urgence" data-go="urgence">Urgence fuite</a>
     <a class="top-cta" href="#estimation" data-go="estimation" aria-label="Estimer mes travaux"><span class="cta-l">Estimer mes travaux</span><span class="cta-s">Estimation</span></a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><i data-icon="menu"></i><span>Menu</span></button>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i data-icon="menu"></i><span>Menu</span></button>
   </div>
 </header>
 <nav class="menu" id="menu" hidden>
@@ -1103,13 +1146,13 @@ html.steps .imprint #cine{height:200svh;background:transparent;pointer-events:no
       <canvas id="c"></canvas>
 
       <div class="ov hero" id="ovHero">
-        <h1>Couvreur familial en Île-de-France</h1>
-        <p class="lead">ÉLÉVATION répare les fuites, refait les toits en ardoise, tuile et zinc, et isole les combles. Un appel suffit pour obtenir votre devis gratuit.</p>
+        <h1>Artisans couvreurs<br>en Île-de-France</h1><p class="lead">Réparation de fuites, rénovation et isolation de toiture.</p>
         <div class="hero-act">
-          <a class="btn" href="#estimation" data-go="estimation"><span>Estimer mes travaux</span></a>
-          <a class="hero-rate" href="#avis" data-go="avis" aria-label="Note de 4,9 sur 5 d'après 87 avis Google, avis d'exemple"><img class="g-logo" src="assets/google-g.png" alt="" width="24" height="24"><span class="stars" aria-hidden="true">★★★★★</span><b>4,9/5</b><span class="hr-t">sur 87 avis Google<small>exemple</small></span></a>
+          <a class="btn" href="#estimation" data-go="estimation"><span>Estimer mon budget</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5H19V18"/></svg></a>
+          <a class="hero-rate" href="#avis" data-go="avis" aria-label="Note de 4,9 sur 5 d'après 87 avis Google, avis d'exemple"><span class="stars" aria-hidden="true">★★★★★</span><b>4,9/5</b><span class="hr-t">sur 87 avis Google<small>exemple</small></span></a>
         </div>
-        <div class="hint" aria-hidden="true"><span></span>Faites défiler pour ouvrir le toit</div>
+        
+<button type="button" id="revealRoof" aria-label="Ouvrir le toit">Ouvrir le toit<svg viewBox="0 0 54 54" fill="none" stroke="currentColor"><circle cx="27" cy="27" r="24" opacity=".45"/><circle class="stroke" cx="27" cy="27" r="24" stroke-width="1.6"/><path d="M27 17v19m-8-8 8 8 8-8" stroke-width="1.7"/></svg></button>
       </div>
 
       <!-- Toit ouvert : toutes les couches, chacune avec son repère -->
@@ -1880,7 +1923,12 @@ slides.forEach((el,i)=>el.addEventListener('focus',()=>{if(!REDUCED&&el.matches(
   }
   function aheadReady(k, dir, n) { for (let d = 1; d <= n; d++) { const j = k + dir * d; if (j >= 1 && j <= LAST && !bm.has(j) && !gone(j)) return false; } return true; }
   window.__drawGS = () => drawGS();
+  function firstHeader(){
+    topBar.classList.toggle('firstLook',page==='accueil'&&st.locked&&st.stage===0&&!st.anim);
+  }
+  $('revealRoof').onclick=()=>{if(st.stage===0&&!st.anim){window.scrollTo({top:0,behavior:'instant'});stepTo(1)}};
   function drawGS() {
+    firstHeader();
     if (!GS) return;
     const interactive=st.locked&&st.stage===1&&!st.anim;
     rotor.inert=!interactive;rotor.style.pointerEvents=interactive?'auto':'none';
@@ -2298,7 +2346,7 @@ slides.forEach((el,i)=>el.addEventListener('focus',()=>{if(!REDUCED&&el.matches(
     if (!pages.some(el => el.dataset.page === p)) p = 'accueil';
     if (p === 'prestation' && !SERVICES.some(s => s.slug === arg)) p = 'prestations';
     if (p !== 'prestation') arg = undefined;
-    clear48();page = p; document.body.dataset.page = p;
+    clear48();page = p; firstHeader(); document.body.dataset.page = p;
     pages.forEach(el => { el.hidden = el.dataset.page !== p; });
     if (p === 'prestation') renderService(arg);
     openMenu(false);
